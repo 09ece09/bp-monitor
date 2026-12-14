@@ -1,10 +1,10 @@
-/* Timeline Reading Cards for History & Recent Readings */
+/* Premium Timeline Cards for Recent Readings & History */
 .history-toolbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 14px;
 }
 
 .history-toolbar-actions {
@@ -22,115 +22,133 @@
 
 .timeline-card {
   position: relative;
-  display: block;
-  background: var(--bg-surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 22px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--border-color);
-  border-left: 6px solid var(--primary);
-  border-radius: 18px;
-  padding: 18px 20px;
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.15s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  border-radius: 22px;
+  box-shadow: var(--shadow-xs);
+  overflow: hidden;
+  transition: transform 0.22s var(--ease-luxury), box-shadow 0.24s var(--ease-luxury), border-color 0.2s ease;
 }
+
+.timeline-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 14px;
+  bottom: 14px;
+  width: 5px;
+  border-radius: 0 6px 6px 0;
+  background: var(--primary);
+}
+
+.timeline-card.status-normal::before { background: var(--success); }
+.timeline-card.status-elevated::before { background: var(--elevated); }
+.timeline-card.status-high::before { background: var(--warning); }
+.timeline-card.status-critical::before { background: var(--danger); }
 
 .timeline-card:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
   box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
 }
 
-.timeline-card.status-normal {
-  border-left-color: var(--success);
+.timeline-card-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-left: 6px;
 }
 
-.timeline-card.status-elevated {
-  border-left-color: var(--accent);
-}
-
-.timeline-card.status-high {
-  border-left-color: var(--warning);
-}
-
-.timeline-card.status-critical {
-  border-left-color: var(--danger);
-}
-
-.timeline-card-top {
+.timeline-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 14px;
 }
 
 .timeline-datetime {
-  font-size: 0.98rem;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.timeline-main-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.timeline-bp {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.timeline-bp-unit {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+.timeline-pulse {
+  font-size: 1rem;
   font-weight: 600;
   color: var(--text-secondary);
-}
-
-.timeline-metrics {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-}
-
-.metric-box {
-  display: flex;
-  flex-direction: column;
-}
-
-.metric-label {
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: var(--text-muted);
-}
-
-.metric-value {
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: var(--text-primary);
-  line-height: 1.2;
-}
-
-.metric-unit {
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--text-muted);
-}
-
-.timeline-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px solid var(--border-color);
 }
 
 .timeline-note {
   margin: 0;
-  font-size: 0.95rem;
-  color: var(--text-secondary);
+  font-size: 0.94rem;
+  color: var(--text-muted);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.timeline-details-cue {
-  font-size: 0.92rem;
-  font-weight: 700;
+.timeline-arrow {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--bg-subtle);
   color: var(--primary);
-  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  transition: transform 0.2s var(--ease-luxury), background-color 0.2s ease, color 0.2s ease;
+}
+
+.timeline-card:hover .timeline-arrow {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #FFFFFF;
+  transform: translateX(3px);
 }
 
 .empty-state-card {
   text-align: center;
-  padding: 36px 22px;
+  padding: 40px 24px;
 }
 
 .empty-state-card p {
-  margin: 0 0 18px;
+  margin: 0 0 20px;
   color: var(--text-secondary);
-  font-size: 1.05rem;
+  font-size: 1.06rem;
 }

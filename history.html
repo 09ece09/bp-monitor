@@ -13,15 +13,16 @@
 </head>
 <body>
   <div class="app-container">
+    <!-- Sticky Glass Navbar -->
     <header id="app-header" class="app-header"></header>
 
     <main class="app-main">
       <div class="history-toolbar">
         <div>
-          <h2 class="section-heading" style="margin:0;font-size:1.5rem;">Reading History</h2>
+          <h2 class="section-heading" style="font-size:1.6rem;">Reading History</h2>
+          <p class="section-sub">Tap any card to open full details, edit, or delete</p>
         </div>
         <div class="history-toolbar-actions">
-          <a href="./add-reading.html" class="btn btn-primary">+ Add New Reading</a>
           <button id="refresh-btn" type="button" class="btn btn-secondary hidden">Refresh</button>
           <button id="export-csv-btn" type="button" class="btn btn-secondary hidden">Export CSV</button>
         </div>
@@ -31,6 +32,14 @@
 
       <section id="history-timeline-section" aria-label="All Blood Pressure Readings"></section>
     </main>
+  </div>
+
+  <!-- Floating Luxury "+ Add New Reading" Button -->
+  <div class="floating-cta-wrap">
+    <a href="./add-reading.html" class="floating-cta">
+      <span class="floating-cta-plus" aria-hidden="true">+</span>
+      <span>Add New Reading</span>
+    </a>
   </div>
 
   <script type="module" src="./js/pages/historyPage.js"></script>

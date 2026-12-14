@@ -104,7 +104,10 @@ function renderDetailsView() {
       <div class="details-hero">
         <div class="details-hero-top">
           <span class="details-date-label">Reading ${currentIndex + 1} of ${total}</span>
-          <span class="badge ${status.badgeClass}">${escapeHtml(status.label)}</span>
+          <span class="hero-badge">
+            <span class="hero-badge-dot ${status.key}" aria-hidden="true"></span>
+            ${escapeHtml(status.label)}
+          </span>
         </div>
 
         <div class="details-numbers-grid">

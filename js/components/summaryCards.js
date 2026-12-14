@@ -2,79 +2,69 @@ import { classifyBloodPressure } from '../bpClassifier.js';
 import { escapeHtml } from '../recordUtils.js';
 
 /**
- * 4 Essential Health Summary Cards:
- * Latest Reading, Average BP, Average Pulse, Total Records.
+ * Luxury Horizontal Glass Analytics Panel (Fintech / Modern Banking style).
+ * Displays Latest Reading, Average BP, Average Pulse, and Total Records in one unified surface.
  */
 export function renderSummaryCards(container, records) {
-  if (!records || records.length === 0) {
-    container.innerHTML = `
-      <div class="summary-grid">
-        <div class="summary-card">
-          <div class="summary-label">Latest Reading</div>
-          <div class="summary-value">—</div>
-          <div class="summary-meta">mmHg</div>
-        </div>
-        <div class="summary-card">
-          <div class="summary-label">Average BP</div>
-          <div class="summary-value">—</div>
-          <div class="summary-meta">mmHg</div>
-        </div>
-        <div class="summary-card">
-          <div class="summary-label">Average Pulse</div>
-          <div class="summary-value">—</div>
-          <div class="summary-meta">bpm</div>
-        </div>
-        <div class="summary-card">
-          <div class="summary-label">Total Records</div>
-          <div class="summary-value">0</div>
-          <div class="summary-meta">Saved in Drive</div>
-        </div>
-      </div>
-    `;
-    return;
+  const hasRecords = Array.isArray(records) && records.length > 0;
+
+  let latestText = '—';
+  let avgBpText = '—';
+  let avgPulseText = '—';
+  let totalCount = 0;
+  let statusBadgeHtml = '<span class="badge badge-normal">Ready</span>';
+
+  if (hasRecords) {
+    const latest = records[0];
+    const latestStatus = classifyBloodPressure(latest.sys, latest.dia);
+
+    const totals = records.reduce(
+      (acc, r) => {
+        acc.sys += Number(r.sys) || 0;
+        acc.dia += Number(r.dia) || 0;
+        acc.pulse += Number(r.pulse) || 0;
+        return acc;
+      },
+      { sys: 0, dia: 0, pulse: 0 }
+    );
+
+    totalCount = records.length;
+    latestText = `${latest.sys}/${latest.dia}`;
+    avgBpText = `${Math.round(totals.sys / totalCount)}/${Math.round(totals.dia / totalCount)}`;
+    avgPulseText = `${Math.round(totals.pulse / totalCount)}`;
+    statusBadgeHtml = `<span class="badge ${latestStatus.badgeClass}">${escapeHtml(latestStatus.label)}</span>`;
   }
 
-  const latest = records[0];
-  const latestClass = classifyBloodPressure(latest.sys, latest.dia);
-
-  const totals = records.reduce(
-    (acc, r) => {
-      acc.sys += Number(r.sys) || 0;
-      acc.dia += Number(r.dia) || 0;
-      acc.pulse += Number(r.pulse) || 0;
-      return acc;
-    },
-    { sys: 0, dia: 0, pulse: 0 }
-  );
-
-  const count = records.length;
-  const avgSys = Math.round(totals.sys / count);
-  const avgDia = Math.round(totals.dia / count);
-  const avgPulse = Math.round(totals.pulse / count);
-
   container.innerHTML = `
-    <div class="summary-grid">
-      <div class="summary-card">
-        <div class="summary-label">Latest Reading</div>
-        <div class="summary-value">${escapeHtml(latest.sys)}/${escapeHtml(latest.dia)}</div>
-        <div class="summary-meta">
-          <span class="badge ${latestClass.badgeClass}">${escapeHtml(latestClass.label)}</span>
+    <div class="analytics-glass-shell">
+      <div class="analytics-glass-inner">
+        <div class="analytics-header">
+          <h3 class="analytics-title">Health Overview</h3>
+          ${statusBadgeHtml}
         </div>
-      </div>
-      <div class="summary-card">
-        <div class="summary-label">Average BP</div>
-        <div class="summary-value">${avgSys}/${avgDia}</div>
-        <div class="summary-meta">mmHg average</div>
-      </div>
-      <div class="summary-card">
-        <div class="summary-label">Average Pulse</div>
-        <div class="summary-value">${avgPulse}</div>
-        <div class="summary-meta">bpm average</div>
-      </div>
-      <div class="summary-card">
-        <div class="summary-label">Total Records</div>
-        <div class="summary-value">${count}</div>
-        <div class="summary-meta">Saved in Drive</div>
+
+        <div class="analytics-grid">
+          <div class="analytics-metric">
+            <span class="analytics-label">Latest Reading</span>
+            <span class="analytics-value">${escapeHtml(latestText)}</span>
+            <span class="analytics-meta">mmHg</span>
+          </div>
+          <div class="analytics-metric">
+            <span class="analytics-label">Average BP</span>
+            <span class="analytics-value">${escapeHtml(avgBpText)}</span>
+            <span class="analytics-meta">mmHg overall</span>
+          </div>
+          <div class="analytics-metric">
+            <span class="analytics-label">Average Pulse</span>
+            <span class="analytics-value">${escapeHtml(avgPulseText)}</span>
+            <span class="analytics-meta">bpm overall</span>
+          </div>
+          <div class="analytics-metric">
+            <span class="analytics-label">Total Records</span>
+            <span class="analytics-value">${totalCount}</span>
+            <span class="analytics-meta">Synced in Drive</span>
+          </div>
+        </div>
       </div>
     </div>
   `;

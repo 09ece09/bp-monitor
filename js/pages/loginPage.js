@@ -20,6 +20,7 @@ function getNextPageUrl() {
     'history.html',
     'add-reading.html',
     'reading-details.html',
+    'settings.html',
   ];
 
   if (allowedPrefixes.some((prefix) => next === prefix || next.startsWith(`${prefix}?`))) {

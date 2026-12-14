@@ -1,44 +1,112 @@
-/* 4 Essential Health Summary Cards */
-.summary-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
+/* Luxury Horizontal Fintech Glass Analytics Panel */
+.analytics-glass-shell {
+  position: relative;
+  border-radius: var(--radius-lg);
+  padding: 1.5px;
+  background: linear-gradient(135deg, rgba(15, 118, 110, 0.28), rgba(6, 182, 212, 0.28), rgba(255, 255, 255, 0.8));
+  box-shadow: var(--shadow-md);
 }
 
-.summary-card {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-color);
-  border-radius: 20px;
-  padding: 20px 18px;
-  box-shadow: var(--shadow-sm);
+.analytics-glass-inner {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-radius: calc(var(--radius-lg) - 1.5px);
+  padding: 22px 24px 24px;
+}
+
+.analytics-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.analytics-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.analytics-metric {
+  padding: 14px 12px;
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
-.summary-label {
-  font-size: 0.88rem;
+/* Clean hairline dividers (no separate boring boxes) */
+.analytics-metric:nth-child(odd) {
+  border-right: 1px solid var(--border-color);
+  padding-left: 4px;
+}
+
+.analytics-metric:nth-child(even) {
+  padding-left: 18px;
+}
+
+.analytics-metric:nth-child(1),
+.analytics-metric:nth-child(2) {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.analytics-label {
+  font-size: 0.84rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   color: var(--text-muted);
 }
 
-.summary-value {
-  font-size: 1.65rem;
+.analytics-value {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.75rem;
   font-weight: 800;
+  letter-spacing: -0.03em;
   color: var(--text-primary);
-  line-height: 1.2;
+  line-height: 1.1;
 }
 
-.summary-meta {
-  font-size: 0.92rem;
+.analytics-meta {
+  font-size: 0.9rem;
+  font-weight: 500;
   color: var(--text-secondary);
 }
 
 @media (min-width: 720px) {
-  .summary-grid {
+  .analytics-glass-inner {
+    padding: 24px 28px 26px;
+  }
+
+  .analytics-grid {
     grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
+  }
+
+  .analytics-metric {
+    padding: 6px 20px;
+    border-bottom: none !important;
+    border-right: 1px solid var(--border-color);
+  }
+
+  .analytics-metric:first-child {
+    padding-left: 0;
+  }
+
+  .analytics-metric:last-child {
+    border-right: none;
+    padding-right: 0;
   }
 }

@@ -15,35 +15,37 @@
 </head>
 <body>
   <div class="app-container">
+    <!-- Sticky Glass Navbar -->
     <header id="app-header" class="app-header"></header>
 
     <main class="app-main">
-      <!-- Greeting & Latest Reading Hero -->
-      <section id="hero-section"></section>
+      <!-- Immersive Apple Health-style Hero Section -->
+      <section id="hero-section" aria-label="Latest Blood Pressure"></section>
 
-      <!-- Primary Quick Action -->
-      <section>
-        <a href="./add-reading.html" class="btn btn-primary btn-lg quick-action-btn" id="add-reading-btn">
-          + Add New Reading
-        </a>
-      </section>
+      <!-- Luxury Horizontal Glass Analytics Panel -->
+      <section id="summary-section" aria-label="Health Overview"></section>
 
-      <!-- 4 Essential Health Summary Cards -->
-      <section aria-label="Health Summary">
-        <h3 class="section-heading">Health Summary</h3>
-        <div id="summary-section"></div>
-      </section>
-
-      <!-- Recent Readings Preview -->
+      <!-- Recent Readings Timeline -->
       <section aria-label="Recent Readings">
         <div class="section-header-row">
-          <h3 class="section-heading">Recent Readings</h3>
-          <a href="./history.html" class="view-all-link">View Full History →</a>
+          <div>
+            <h3 class="section-heading">Recent Readings</h3>
+            <p class="section-sub">Tap any reading to view full details</p>
+          </div>
+          <a href="./history.html" class="view-all-link">View All →</a>
         </div>
         <p id="home-status" class="status-message info hidden" role="status"></p>
         <div id="recent-timeline-section"></div>
       </section>
     </main>
+  </div>
+
+  <!-- Floating Luxury "+ Add New Reading" Button -->
+  <div class="floating-cta-wrap">
+    <a href="./add-reading.html" class="floating-cta" id="add-reading-btn">
+      <span class="floating-cta-plus" aria-hidden="true">+</span>
+      <span>Add New Reading</span>
+    </a>
   </div>
 
   <script type="module" src="./js/pages/homePage.js"></script>

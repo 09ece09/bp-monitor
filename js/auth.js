@@ -1,15 +1,16 @@
 import { CONFIG, isClientIdConfigured } from './config.js';
 
 /**
- * Handles Google Identity Services OAuth 2.0 token lifecycle across multiple pages.
- * Persists the temporary access token in sessionStorage so navigating between
- * index.html, login.html, and add-reading.html keeps the user signed in.
+ * Handles Google Identity Services OAuth 2.0 token lifecycle and user profile
+ * (name & Google avatar) across all dedicated pages via sessionStorage.
  */
 const TOKEN_STORAGE_KEY = 'bp_monitor_access_token';
 const EXPIRY_STORAGE_KEY = 'bp_monitor_token_expiry';
+const PROFILE_STORAGE_KEY = 'bp_monitor_user_profile';
 
 let tokenClient = null;
 let accessToken = loadStoredToken();
+let userProfile = loadStoredProfile();
 let pendingTokenPromise = null;
 let onAuthSuccessCallback = null;
 let onAuthErrorCallback = null;
@@ -24,9 +25,31 @@ function loadStoredToken() {
     sessionStorage.removeItem(TOKEN_STORAGE_KEY);
     sessionStorage.removeItem(EXPIRY_STORAGE_KEY);
   } catch {
-    // Ignore storage errors in restricted browsing modes
+    // Ignore storage errors
   }
   return null;
+}
+
+function loadStoredProfile() {
+  try {
+    const raw = sessionStorage.getItem(PROFILE_STORAGE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function storeProfile(profile) {
+  userProfile = profile;
+  try {
+    if (profile) {
+      sessionStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profile));
+    } else {
+      sessionStorage.removeItem(PROFILE_STORAGE_KEY);
+    }
+  } catch {
+    // Ignore storage errors
+  }
 }
 
 function storeToken(token, expiresInSeconds = 3500) {
@@ -40,13 +63,34 @@ function storeToken(token, expiresInSeconds = 3500) {
   }
 }
 
-function clearStoredToken() {
+function clearStoredSession() {
   accessToken = null;
+  userProfile = null;
   try {
     sessionStorage.removeItem(TOKEN_STORAGE_KEY);
     sessionStorage.removeItem(EXPIRY_STORAGE_KEY);
+    sessionStorage.removeItem(PROFILE_STORAGE_KEY);
   } catch {
     // Ignore storage errors
+  }
+}
+
+async function fetchGoogleProfile(token) {
+  try {
+    const res = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    if (!res.ok) return null;
+    const data = await res.json();
+    const profile = {
+      name: data.name || data.given_name || '',
+      firstName: data.given_name || (data.name ? data.name.split(' ')[0] : ''),
+      picture: data.picture || '',
+    };
+    storeProfile(profile);
+    return profile;
+  } catch {
+    return null;
   }
 }
 
@@ -79,12 +123,17 @@ export async function initAuth({ onSuccess, onError } = {}) {
     return false;
   }
 
+  // If already signed in but profile not cached yet, fetch quietly in background
+  if (accessToken && !userProfile) {
+    fetchGoogleProfile(accessToken);
+  }
+
   try {
     await waitForGoogleIdentity();
     tokenClient = window.google.accounts.oauth2.initTokenClient({
       client_id: CONFIG.CLIENT_ID,
       scope: CONFIG.SCOPES,
-      callback: (response) => {
+      callback: async (response) => {
         if (response.error) {
           const message = response.error_description || response.error || 'Google sign-in failed.';
           if (pendingTokenPromise) {
@@ -97,6 +146,7 @@ export async function initAuth({ onSuccess, onError } = {}) {
         }
 
         storeToken(response.access_token, Number(response.expires_in) || 3500);
+        await fetchGoogleProfile(response.access_token);
 
         if (pendingTokenPromise) {
           pendingTokenPromise.resolve(accessToken);
@@ -134,9 +184,6 @@ export function signIn() {
   tokenClient.requestAccessToken({ prompt: 'select_account' });
 }
 
-/**
- * Attempts a silent token refresh (used when Drive API returns 401 Unauthorized).
- */
 export function refreshAccessToken() {
   if (!tokenClient) {
     return Promise.reject(new Error('Please sign in again to continue.'));
@@ -150,7 +197,7 @@ export function refreshAccessToken() {
 
 export function signOut() {
   const tokenToRevoke = accessToken;
-  clearStoredToken();
+  clearStoredSession();
 
   if (tokenToRevoke && window.google?.accounts?.oauth2?.revoke) {
     window.google.accounts.oauth2.revoke(tokenToRevoke, () => {});
@@ -162,6 +209,13 @@ export function getAccessToken() {
     accessToken = loadStoredToken();
   }
   return accessToken;
+}
+
+export function getUserProfile() {
+  if (!userProfile) {
+    userProfile = loadStoredProfile();
+  }
+  return userProfile;
 }
 
 export function isSignedIn() {

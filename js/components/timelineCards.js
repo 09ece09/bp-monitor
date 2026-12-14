@@ -2,7 +2,7 @@ import { classifyBloodPressure } from '../bpClassifier.js';
 import { parseRecordDateTime, escapeHtml } from '../recordUtils.js';
 
 /**
- * Timeline cards component for displaying blood pressure history.
+ * Premium Timeline Cards component for Recent Readings & History.
  * Tapping any card opens the dedicated reading-details.html page (no popups).
  */
 export function exportRecordsToCsv(records) {
@@ -35,8 +35,8 @@ export function renderTimelineCards(
 ) {
   if (!isSignedIn) {
     container.innerHTML = `
-      <div class="card empty-state-card">
-        <p>Sign in with your Google Account to view your blood pressure history.</p>
+      <div class="glass-panel empty-state-card">
+        <p>Sign in with your Google Account to view your saved blood pressure timeline.</p>
         <a href="./login.html" class="btn btn-primary btn-lg">Login with Google</a>
       </div>
     `;
@@ -45,8 +45,8 @@ export function renderTimelineCards(
 
   if (!records || records.length === 0) {
     container.innerHTML = `
-      <div class="card empty-state-card">
-        <p>No blood pressure readings saved yet.</p>
+      <div class="glass-panel empty-state-card">
+        <p>No blood pressure readings recorded yet.</p>
         <a href="${emptyCtaHref}" class="btn btn-primary btn-lg">+ Add New Reading</a>
       </div>
     `;
@@ -66,33 +66,23 @@ export function renderTimelineCards(
 
           return `
             <a href="${detailsHref}" class="timeline-card ${status.accentClass}" aria-label="View reading from ${escapeHtml(dateTimeText)}">
-              <div class="timeline-card-top">
-                <span class="timeline-datetime">${escapeHtml(dateTimeText)}</span>
-                <span class="badge ${status.badgeClass}">${escapeHtml(status.label)}</span>
+              <div class="timeline-card-body">
+                <div class="timeline-top">
+                  <span class="timeline-datetime">${escapeHtml(dateTimeText)}</span>
+                  <span class="badge ${status.badgeClass}">${escapeHtml(status.label)}</span>
+                </div>
+
+                <div class="timeline-main-row">
+                  <span class="timeline-bp">
+                    ${escapeHtml(record.sys)} / ${escapeHtml(record.dia)}<span class="timeline-bp-unit">mmHg</span>
+                  </span>
+                  <span class="timeline-pulse">Pulse ${escapeHtml(record.pulse)} bpm</span>
+                </div>
+
+                ${record.note ? `<p class="timeline-note">${escapeHtml(record.note)}</p>` : ''}
               </div>
 
-              <div class="timeline-metrics">
-                <div class="metric-box">
-                  <span class="metric-label">Systolic</span>
-                  <span class="metric-value">${escapeHtml(record.sys)}</span>
-                  <span class="metric-unit">mmHg</span>
-                </div>
-                <div class="metric-box">
-                  <span class="metric-label">Diastolic</span>
-                  <span class="metric-value">${escapeHtml(record.dia)}</span>
-                  <span class="metric-unit">mmHg</span>
-                </div>
-                <div class="metric-box">
-                  <span class="metric-label">Pulse</span>
-                  <span class="metric-value">${escapeHtml(record.pulse)}</span>
-                  <span class="metric-unit">bpm</span>
-                </div>
-              </div>
-
-              <div class="timeline-footer">
-                <p class="timeline-note">${record.note ? escapeHtml(record.note) : 'No notes added'}</p>
-                <span class="timeline-details-cue">View Details →</span>
-              </div>
+              <span class="timeline-arrow" aria-hidden="true">→</span>
             </a>
           `;
         })

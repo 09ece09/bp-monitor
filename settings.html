@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings — BP Monitor</title>
+
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/header.css" />
+  <link rel="stylesheet" href="./css/auth.css" />
+  <link rel="stylesheet" href="./css/settings.css" />
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sticky Glass Navbar -->
+    <header id="app-header" class="app-header"></header>
+
+    <main class="app-main">
+      <div class="back-nav">
+        <a href="./index.html" class="btn btn-secondary">← Back to Home</a>
+      </div>
+
+      <section>
+        <h2 class="section-heading" style="font-size:1.6rem;">Settings &amp; Sync</h2>
+        <p class="section-sub">Manage your Google Account, Drive backup, and CSV exports</p>
+      </section>
+
+      <p id="settings-status" class="status-message info hidden" role="status"></p>
+
+      <section id="settings-content"></section>
+    </main>
+  </div>
+
+  <script type="module" src="./js/pages/settingsPage.js"></script>
+</body>
+</html>

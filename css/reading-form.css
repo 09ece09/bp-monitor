@@ -1,29 +1,26 @@
-/* Senior-Friendly Add / Edit Reading Form */
+/* Luxury Senior-Friendly Add / Edit Reading Form */
 .reading-form {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 22px;
 }
 
 .form-title {
   margin: 0 0 6px;
-  font-size: 1.5rem;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
   font-weight: 800;
+  letter-spacing: -0.02em;
   color: var(--text-primary);
 }
 
 .form-subtitle {
-  margin: 0 0 22px;
-  font-size: 1rem;
-  color: var(--text-secondary);
+  margin: 0 0 24px;
+  font-size: 1.02rem;
+  color: var(--text-muted);
 }
 
-.form-row-2 {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 16px;
-}
-
+.form-row-2,
 .form-row-3 {
   display: grid;
   grid-template-columns: 1fr;
@@ -37,13 +34,15 @@
 }
 
 .form-field label {
-  font-size: 1.02rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
   font-weight: 700;
   color: var(--text-primary);
 }
 
 .field-hint {
-  font-size: 0.9rem;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
   font-weight: 500;
   color: var(--text-muted);
 }
@@ -51,21 +50,24 @@
 .form-field input,
 .form-field textarea {
   width: 100%;
-  min-height: 56px;
-  padding: 14px 16px;
-  font-size: 1.2rem;
-  font-weight: 600;
-  font-family: inherit;
-  border: 2px solid var(--border-color);
-  border-radius: 14px;
-  background-color: var(--bg-surface);
+  min-height: 58px;
+  padding: 14px 18px;
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.25rem;
+  font-weight: 700;
+  border: 1.5px solid var(--border-color);
+  border-radius: 16px;
+  background-color: #FFFFFF;
   color: var(--text-primary);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: var(--shadow-xs);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .form-field textarea {
-  min-height: 92px;
-  font-size: 1.05rem;
+  min-height: 98px;
+  font-family: var(--font-sans);
+  font-size: 1.04rem;
   font-weight: 500;
   resize: vertical;
 }
@@ -73,8 +75,8 @@
 .form-field input:focus,
 .form-field textarea:focus {
   outline: none;
-  border-color: var(--primary);
-  box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.15);
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.16);
 }
 
 .live-preview-bar {
@@ -83,15 +85,16 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
-  padding: 14px 18px;
-  background-color: var(--bg-subtle);
-  border-radius: 14px;
-  border: 1px solid var(--border-color);
+  padding: 16px 20px;
+  background: linear-gradient(135deg, rgba(15, 118, 110, 0.05), rgba(6, 182, 212, 0.06));
+  border-radius: 16px;
+  border: 1px solid var(--border-strong);
 }
 
 .live-preview-text {
+  font-family: var(--font-display);
   font-size: 0.98rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--text-secondary);
 }
 
@@ -115,7 +118,7 @@
   gap: 12px;
 }
 
-@media (min-width: 600px) {
+@media (min-width: 620px) {
   .form-row-2 {
     grid-template-columns: repeat(2, 1fr);
   }

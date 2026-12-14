@@ -1,7 +1,16 @@
+import { getUserProfile } from '../auth.js';
+import { escapeHtml } from '../recordUtils.js';
+
 /**
- * Header component: clean medical brand, simple Home/History navigation,
- * and right-corner Login (when signed out) or Sign out (when signed in).
+ * Sticky modern glass navbar with gradient emblem, Home/History/Settings nav,
+ * live sync indicator, and Google profile avatar when logged in.
  */
+const BRAND_SVG = `
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M3 12h4l2.2-6 4 12 2.3-6H21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+`;
+
 export function renderHeader(
   container,
   {
@@ -12,10 +21,25 @@ export function renderHeader(
     loginHref = './login.html',
   }
 ) {
-  const authHtml = isSignedIn
+  const profile = isSignedIn ? getUserProfile() : null;
+  const initial = (profile?.firstName || profile?.name || 'G').charAt(0).toUpperCase();
+
+  const avatarHtml = profile?.picture
+    ? `<img src="${escapeHtml(profile.picture)}" alt="${escapeHtml(profile.name || 'Google profile')}" class="user-avatar-img" referrerpolicy="no-referrer" />`
+    : `<span class="user-avatar-fallback">${escapeHtml(initial)}</span>`;
+
+  const rightAuthHtml = isSignedIn
     ? `
-      <span class="sync-dot" title="Connected to Google Drive">Synced</span>
-      <button id="signout-btn" type="button" class="btn btn-secondary header-auth-btn">Sign out</button>
+      <div class="header-user-cluster">
+        <span class="sync-pill" title="Synced with Google Drive">
+          <span class="sync-pulse-dot" aria-hidden="true"></span>
+          Synced
+        </span>
+        <a href="./settings.html" class="user-avatar-link" title="${escapeHtml(profile?.name || 'Account & Settings')}" aria-label="Account & Settings">
+          ${avatarHtml}
+        </a>
+        <button id="signout-btn" type="button" class="btn btn-secondary header-auth-btn">Sign out</button>
+      </div>
     `
     : hideLoginButton
       ? ''
@@ -25,19 +49,20 @@ export function renderHeader(
 
   container.innerHTML = `
     <a href="./index.html" class="header-brand" aria-label="BP Monitor Home">
-      <div class="header-icon" aria-hidden="true">BP</div>
+      <div class="header-icon">${BRAND_SVG}</div>
       <div>
         <h1 class="header-title">BP Monitor</h1>
-        <p class="header-subtitle">Blood Pressure Health</p>
+        <p class="header-subtitle">Personal Health</p>
       </div>
     </a>
 
     <div class="header-right">
-      <nav class="header-nav" aria-label="Main navigation">
+      <nav class="header-nav" aria-label="Primary navigation">
         <a href="./index.html" class="nav-link ${activePage === 'home' ? 'active' : ''}">Home</a>
         <a href="./history.html" class="nav-link ${activePage === 'history' ? 'active' : ''}">History</a>
+        <a href="./settings.html" class="nav-link ${activePage === 'settings' ? 'active' : ''}">Settings</a>
       </nav>
-      ${authHtml}
+      ${rightAuthHtml}
     </div>
   `;
 
