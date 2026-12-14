@@ -7,6 +7,7 @@ import { CONFIG, isClientIdConfigured } from './config.js';
 const TOKEN_STORAGE_KEY = 'bp_monitor_access_token';
 const EXPIRY_STORAGE_KEY = 'bp_monitor_token_expiry';
 const PROFILE_STORAGE_KEY = 'bp_monitor_user_profile';
+const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.appdata';
 
 let tokenClient = null;
 let accessToken = loadStoredToken();
@@ -145,6 +146,24 @@ export async function initAuth({ onSuccess, onError } = {}) {
           return;
         }
 
+        const hasDriveScope =
+          typeof window.google?.accounts?.oauth2?.hasGrantedAnyScope === 'function'
+            ? window.google.accounts.oauth2.hasGrantedAnyScope(response, DRIVE_SCOPE)
+            : (response.scope || '').includes(DRIVE_SCOPE);
+
+        if (!hasDriveScope) {
+          clearStoredSession();
+          const message =
+            'Google Drive permission was not granted. Please tick the Google Drive permission checkbox when signing in.';
+          if (pendingTokenPromise) {
+            pendingTokenPromise.reject(new Error(message));
+            pendingTokenPromise = null;
+          } else {
+            onAuthErrorCallback?.(message);
+          }
+          return;
+        }
+
         storeToken(response.access_token, Number(response.expires_in) || 3500);
         await fetchGoogleProfile(response.access_token);
 
@@ -181,7 +200,18 @@ export function signIn() {
     onAuthErrorCallback?.('Google Sign-In is still loading. Please wait a second and try again.');
     return;
   }
-  tokenClient.requestAccessToken({ prompt: 'select_account' });
+  tokenClient.requestAccessToken({ prompt: 'consent' });
+}
+
+export function requestDriveConsent() {
+  if (!tokenClient) {
+    return Promise.reject(new Error('Please sign out and sign in again to grant Drive permission.'));
+  }
+
+  return new Promise((resolve, reject) => {
+    pendingTokenPromise = { resolve, reject };
+    tokenClient.requestAccessToken({ prompt: 'consent' });
+  });
 }
 
 export function refreshAccessToken() {

@@ -1,5 +1,5 @@
 import { CONFIG } from './config.js';
-import { getAccessToken, refreshAccessToken } from './auth.js';
+import { getAccessToken, refreshAccessToken, requestDriveConsent } from './auth.js';
 
 /**
  * Google Drive REST API v3 client for storing BP records
@@ -50,6 +50,14 @@ async function authorizedFetch(url, options = {}, allowRetry = true) {
 
   if (!response.ok) {
     const errorText = await response.text().catch(() => '');
+    if (
+      response.status === 403 &&
+      allowRetry &&
+      errorText.includes('ACCESS_TOKEN_SCOPE_INSUFFICIENT')
+    ) {
+      await requestDriveConsent();
+      return authorizedFetch(url, options, false);
+    }
     throw new Error(`Google Drive API error (${response.status}): ${errorText || response.statusText}`);
   }
 
