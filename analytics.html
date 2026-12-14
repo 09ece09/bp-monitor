@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#EEF1F9" />
+  <title>Health Analytics — BP Monitor</title>
+
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/header.css" />
+  <link rel="stylesheet" href="./css/bottom-nav.css" />
+  <link rel="stylesheet" href="./css/auth.css" />
+  <link rel="stylesheet" href="./css/analytics.css" />
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sticky Glass Navbar -->
+    <header id="app-header" class="app-header"></header>
+
+    <main class="app-main">
+      <p id="analytics-status" class="status-message info hidden" role="status"></p>
+
+      <!-- Shown if not signed in -->
+      <section id="analytics-auth-section" class="hidden"></section>
+
+      <!-- Read-Only Analytics Dashboard -->
+      <div id="analytics-dashboard" class="analytics-dashboard hidden">
+        <!-- Hero + Floating Health Score Card -->
+        <section id="analytics-hero-section"></section>
+
+        <!-- Interactive Dual-Line BP Chart -->
+        <section id="analytics-chart-section"></section>
+
+        <!-- Trend Card + Zone Distribution Donut (2-col on Tablet/Desktop) -->
+        <section class="analytics-split-grid">
+          <div id="analytics-trend-section"></div>
+          <div id="analytics-donut-section"></div>
+        </section>
+
+        <!-- GitHub-style Weekly Heatmap -->
+        <section id="analytics-heatmap-section"></section>
+
+        <!-- 8 Monthly Health Summary Cards -->
+        <section id="analytics-summary-section"></section>
+
+        <!-- Smart Insights -->
+        <section id="analytics-insights-section"></section>
+
+        <!-- Visual Comparisons -->
+        <section id="analytics-comparison-section"></section>
+
+        <!-- Reading History Timeline -->
+        <section id="analytics-timeline-section"></section>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="./js/pages/analyticsPage.js"></script>
+</body>
+</html>

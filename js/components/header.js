@@ -67,6 +67,7 @@ export function renderHeader(
     <div class="header-right">
       <nav class="header-nav" aria-label="Primary navigation">
         <a href="./index.html" class="nav-link ${activePage === 'home' ? 'active' : ''}">Home</a>
+        <a href="./analytics.html" class="nav-link ${activePage === 'analytics' ? 'active' : ''}">Analytics</a>
         <a href="./history.html" class="nav-link ${activePage === 'history' ? 'active' : ''}">History</a>
         <a href="./settings.html" class="nav-link ${activePage === 'settings' ? 'active' : ''}">Settings</a>
       </nav>

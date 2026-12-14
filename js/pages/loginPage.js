@@ -17,6 +17,7 @@ function getNextPageUrl() {
   const next = params.get('next') || '';
   const allowedPrefixes = [
     'index.html',
+    'analytics.html',
     'history.html',
     'add-reading.html',
     'reading-details.html',

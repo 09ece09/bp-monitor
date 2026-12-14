@@ -7,6 +7,10 @@ const ICONS = {
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1v-9.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
     </svg>`,
+  analytics: `
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M4 19.5h16M7 16v-4M12 16V7M17 16v-6.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+    </svg>`,
   history: `
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2"/>
@@ -27,8 +31,9 @@ const ICONS = {
 
 const ITEMS = [
   { key: 'home', label: 'Home', href: './index.html' },
-  { key: 'history', label: 'History', href: './history.html' },
+  { key: 'analytics', label: 'Analytics', href: './analytics.html' },
   { key: 'add', label: 'Add', href: './add-reading.html', isPrimary: true },
+  { key: 'history', label: 'History', href: './history.html' },
   { key: 'settings', label: 'Settings', href: './settings.html' },
 ];
 
