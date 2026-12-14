@@ -33,7 +33,7 @@
 
 .details-numbers-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   background: rgba(255, 255, 255, 0.16);
   backdrop-filter: blur(18px);
@@ -135,16 +135,25 @@
 
 .details-pager {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 768px) {
   .details-hero {
-    padding: 34px 32px;
+    padding: 32px 32px;
+  }
+
+  .details-numbers-grid {
+    gap: 18px;
+    padding: 26px 20px;
   }
 
   .details-num-value {
-    font-size: 2.7rem;
+    font-size: 2.75rem;
+  }
+
+  .details-pager {
+    gap: 16px;
   }
 }

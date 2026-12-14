@@ -17,8 +17,8 @@
 }
 
 .timeline-list {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
 }
 
@@ -173,4 +173,12 @@
   color: var(--text-muted);
   font-size: 1rem;
   max-width: 400px;
+}
+
+/* Tablet Landscape & Desktop (>= 900px): 2-column timeline grid */
+@media (min-width: 900px) {
+  .timeline-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
 }

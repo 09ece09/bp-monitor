@@ -86,6 +86,7 @@ body {
   padding: 0;
   max-width: 100%;
   overflow-x: hidden;
+  overflow-x: clip;
   font-family: var(--font-sans);
   font-size: 17px;
   color: var(--text-primary);
@@ -497,7 +498,7 @@ textarea {
 .hero-badge-dot.high { background-color: #FBBF24; color: #FBBF24; }
 .hero-badge-dot.critical { background-color: #F87171; color: #F87171; }
 
-/* ---------- Responsive (320px to 1100px+) ---------- */
+/* ---------- Responsive (Mobile 320-767px | Tablet 768-1199px | Desktop 1200px+) ---------- */
 @media (max-width: 767.98px) {
   .floating-cta-wrap {
     display: none !important;
@@ -518,23 +519,63 @@ textarea {
   }
 }
 
-@media (min-width: 768px) {
+/* Tablet (768px - 1199px: Xiaomi Pad 7, Galaxy Tab, iPad) */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  html,
+  body {
+    font-size: 17.5px;
+  }
+
+  .app-container {
+    max-width: 1040px;
+    padding: 18px 26px calc(118px + env(safe-area-inset-bottom));
+  }
+
+  .app-main {
+    gap: 26px;
+  }
+
+  .card,
+  .glass-panel {
+    padding: 26px;
+  }
+}
+
+/* Desktop (1200px+) */
+@media (min-width: 1200px) {
   html,
   body {
     font-size: 18px;
   }
 
   .app-container {
-    padding: 22px 32px 120px;
+    max-width: 1160px;
+    padding: 24px 36px 124px;
   }
 
   .app-main {
-    gap: 30px;
+    gap: 32px;
   }
 
   .card,
   .glass-panel {
-    padding: 30px;
+    padding: 32px;
+  }
+}
+
+/* Touch devices including Android Tablets (Xiaomi Pad 7, Galaxy Tab, iPad) */
+@media (pointer: coarse) {
+  .btn {
+    min-height: 52px;
+  }
+
+  .account-icon-btn {
+    width: 48px;
+    height: 48px;
+  }
+
+  .floating-cta {
+    min-height: 62px;
   }
 }
 

@@ -23,11 +23,12 @@
 .form-row-2,
 .form-row-3 {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
 }
 
 .form-field {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -50,11 +51,13 @@
 .form-field input,
 .form-field textarea {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   min-height: 58px;
-  padding: 14px 18px;
+  padding: 14px 16px;
   font-family: var(--font-display);
   font-variant-numeric: tabular-nums;
-  font-size: 1.25rem;
+  font-size: 1.18rem;
   font-weight: 700;
   border: 1.5px solid var(--border-color);
   border-radius: 16px;
@@ -62,6 +65,16 @@
   color: var(--text-primary);
   box-shadow: var(--shadow-xs);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Normalize date & time pickers on Android Tablet Chrome / Google Browser & iPad Safari */
+.form-field input[type="date"],
+.form-field input[type="time"] {
+  display: block;
+  min-height: 58px;
+  line-height: 1.4;
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 .form-field textarea {
@@ -118,21 +131,42 @@
   gap: 12px;
 }
 
-@media (min-width: 620px) {
+/* Tablet (768px - 1199px) & Desktop (1200px+) */
+@media (min-width: 640px) {
   .form-row-2 {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
   }
 
   .form-row-3 {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
   }
 
   .form-actions {
     flex-direction: row;
+    gap: 16px;
   }
 
   .form-actions .btn {
     width: auto;
     flex: 1;
+  }
+}
+
+@media (min-width: 768px) {
+  .reading-form {
+    gap: 24px;
+  }
+
+  .form-field input,
+  .form-field textarea {
+    padding: 15px 18px;
+    font-size: 1.22rem;
+  }
+
+  .form-field textarea {
+    min-height: 112px;
+    font-size: 1.05rem;
   }
 }

@@ -203,6 +203,54 @@
   border-radius: 999px;
 }
 
+/* Tablet Portrait (768px - 959px: Xiaomi Pad 7 / iPad Portrait) */
+@media (min-width: 768px) and (max-width: 959.98px) {
+  .app-header {
+    flex-wrap: nowrap;
+    padding: 10px 14px;
+    gap: 10px;
+  }
+
+  .header-subtitle,
+  .sync-pill {
+    display: none;
+  }
+
+  .header-right {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .header-nav {
+    gap: 6px;
+  }
+
+  .nav-link {
+    min-height: 46px;
+    padding: 8px 14px;
+    font-size: 0.9rem;
+  }
+
+  .header-auth-btn {
+    min-height: 46px;
+    padding: 8px 14px;
+  }
+}
+
+/* Tablet Landscape (960px - 1199px: Xiaomi Pad 7 / Galaxy Tab Landscape) */
+@media (min-width: 960px) and (max-width: 1199.98px) {
+  .app-header {
+    flex-wrap: nowrap;
+    padding: 12px 18px;
+    gap: 14px;
+  }
+
+  .nav-link {
+    min-height: 46px;
+    padding: 8px 16px;
+  }
+}
+
 /* Mobile (< 768px): compact single-row glass navbar */
 @media (max-width: 767.98px) {
   .app-header {
