@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BP Monitor — Google Drive Sync</title>
+
+  <!-- Modular Stylesheets (one file per element/section) -->
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/header.css" />
+  <link rel="stylesheet" href="./css/auth.css" />
+  <link rel="stylesheet" href="./css/summary.css" />
+  <link rel="stylesheet" href="./css/reading-form.css" />
+  <link rel="stylesheet" href="./css/history-table.css" />
+
+  <!-- Google Identity Services -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header Element -->
+    <header id="app-header" class="app-header"></header>
+
+    <!-- Main Content -->
+    <main class="app-main">
+      <!-- Login / Auth Page Section -->
+      <section id="auth-section" class="auth-section"></section>
+
+      <!-- Authenticated App Section (hidden until signed in) -->
+      <div id="app-section" class="app-section hidden">
+        <!-- Summary Stats Element -->
+        <section id="summary-section" class="summary-section"></section>
+
+        <!-- Add Reading Form Element -->
+        <section id="reading-form-section" class="card reading-form-section"></section>
+
+        <!-- History Table Element -->
+        <section id="history-section" class="card history-section"></section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modular Application Entry Point -->
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

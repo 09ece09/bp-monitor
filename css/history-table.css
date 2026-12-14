@@ -1,0 +1,67 @@
+/* History table styling */
+.history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.history-header h3 {
+  margin: 0;
+}
+
+.history-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.records-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.records-table th,
+.records-table td {
+  border-bottom: 1px solid var(--border-color);
+  padding: 12px 10px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.records-table th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  background-color: var(--bg-subtle);
+}
+
+.records-table tbody tr:hover {
+  background-color: var(--bg-subtle);
+}
+
+.bp-reading {
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+
+.record-note {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  max-width: 180px;
+  word-break: break-word;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 28px 16px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
