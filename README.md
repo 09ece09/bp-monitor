@@ -10,32 +10,39 @@ Live URL (after enabling GitHub Pages): `https://09ece09.github.io/bp-monitor/`
 
 ```text
 bp-monitor/
-├── index.html                  # Home / Dashboard page (opens directly, right-corner Login)
+├── index.html                  # Home page (Greeting, Latest Reading, + Add New Reading, Summary, Recent)
+├── history.html                # Dedicated History page (timeline cards, Refresh, Export CSV)
+├── add-reading.html            # Dedicated Add & Edit Reading page (Date, Time, Sys, Dia, Pulse, Notes)
+├── reading-details.html        # Dedicated Details page (Full BP info, guidance, Edit, Delete, Prev/Next)
 ├── login.html                  # Dedicated Google Sign-In page
-├── add-reading.html            # Dedicated Add New Reading page (prompts Google login if signed out)
 ├── css/
-│   ├── base.css                # Senior-friendly large typography, high-contrast tokens & buttons
-│   ├── header.css              # Header bar with right-corner Login / Sign out button
-│   ├── home.css                # Home page action bar styles
-│   ├── auth.css                # Login page card styles
-│   ├── summary.css             # Summary stats cards grid
-│   ├── reading-form.css        # Large, accessible Add Reading form styles
-│   └── history-table.css       # History table with inline delete confirm (no popups)
+│   ├── base.css                # Medical palette (#0F766E, #14B8A6, #2563EB), typography, buttons & badges
+│   ├── header.css              # Clean navigation header with right-corner Login / Sign out
+│   ├── home.css                # Hero greeting card, glassmorphic latest reading & primary CTA
+│   ├── summary.css             # 4 essential Health Summary cards
+│   ├── timeline.css            # Timeline cards for History & Recent Readings
+│   ├── reading-form.css        # Senior-friendly Add / Edit Reading form
+│   ├── details.css             # Dedicated Reading Details page layout
+│   └── auth.css                # Dedicated Login page card
 └── js/
     ├── config.js               # Google OAuth Client ID, scope, and API constants
     ├── auth.js                 # Google Identity Services login, session persistence & 401 refresh
     ├── driveApi.js             # Google Drive v3 appDataFolder read/create/save with 401 retry
-    ├── bpClassifier.js         # Reading validation & AHA BP category classification
+    ├── bpClassifier.js         # Validation & Normal/Elevated/High/Critical classification
+    ├── recordUtils.js          # Greeting, date/time formatting & backwards-compatible record parsing
     ├── pages/
     │   ├── homePage.js         # Controller for index.html
-    │   ├── loginPage.js        # Controller for login.html
-    │   └── addReadingPage.js   # Controller for add-reading.html
+    │   ├── historyPage.js      # Controller for history.html
+    │   ├── addReadingPage.js   # Controller for add-reading.html (Add & Edit)
+    │   ├── detailsPage.js      # Controller for reading-details.html
+    │   └── loginPage.js        # Controller for login.html
     └── components/
-        ├── header.js           # Header UI with right-corner Login / Sign out
-        ├── authView.js         # Reusable Google Sign-In card
-        ├── summaryCards.js     # Latest BP, Average BP, Average Pulse, Total count
-        ├── readingForm.js      # Senior-friendly Add Reading form
-        └── historyTable.js     # History table, inline delete & CSV export
+        ├── header.js           # Header bar with Home/History nav & right-corner Login/Sign out
+        ├── heroGreeting.js     # Greeting + Latest Reading glass card
+        ├── summaryCards.js     # Latest Reading, Average BP, Average Pulse, Total Records
+        ├── timelineCards.js    # Timeline cards & CSV export
+        ├── readingForm.js      # Add / Edit reading form with live status preview
+        └── authView.js         # Reusable Google Sign-In card
 ```
 
 ---

@@ -3,36 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Add New Reading — Blood Pressure Monitor</title>
+  <title>Add New Reading — BP Monitor</title>
 
-  <!-- Modular Stylesheets -->
   <link rel="stylesheet" href="./css/base.css" />
   <link rel="stylesheet" href="./css/header.css" />
   <link rel="stylesheet" href="./css/auth.css" />
   <link rel="stylesheet" href="./css/reading-form.css" />
 
-  <!-- Google Identity Services -->
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
   <div class="app-container">
-    <!-- Header with Right-Corner Login / Sign Out -->
     <header id="app-header" class="app-header"></header>
 
     <main class="app-main">
       <div class="back-nav">
-        <a href="./index.html" class="btn btn-secondary">← Back to Home</a>
+        <a href="./index.html" id="back-link" class="btn btn-secondary">← Back to Home</a>
       </div>
 
-      <!-- Shown if user is not signed in yet -->
+      <!-- Displayed if user is not signed in -->
       <section id="add-auth-section" class="hidden"></section>
 
-      <!-- Shown once user is signed in -->
+      <!-- Displayed once user is signed in -->
       <section id="reading-form-section" class="card hidden"></section>
     </main>
   </div>
 
-  <!-- Add Reading Page Controller -->
   <script type="module" src="./js/pages/addReadingPage.js"></script>
 </body>
 </html>

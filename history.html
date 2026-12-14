@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>History — BP Monitor</title>
+
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/header.css" />
+  <link rel="stylesheet" href="./css/timeline.css" />
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+  <div class="app-container">
+    <header id="app-header" class="app-header"></header>
+
+    <main class="app-main">
+      <div class="history-toolbar">
+        <div>
+          <h2 class="section-heading" style="margin:0;font-size:1.5rem;">Reading History</h2>
+        </div>
+        <div class="history-toolbar-actions">
+          <a href="./add-reading.html" class="btn btn-primary">+ Add New Reading</a>
+          <button id="refresh-btn" type="button" class="btn btn-secondary hidden">Refresh</button>
+          <button id="export-csv-btn" type="button" class="btn btn-secondary hidden">Export CSV</button>
+        </div>
+      </div>
+
+      <p id="history-status" class="status-message info hidden" role="status"></p>
+
+      <section id="history-timeline-section" aria-label="All Blood Pressure Readings"></section>
+    </main>
+  </div>
+
+  <script type="module" src="./js/pages/historyPage.js"></script>
+</body>
+</html>

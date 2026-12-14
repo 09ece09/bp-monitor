@@ -1,0 +1,133 @@
+/* Dedicated Reading Details Page */
+.details-hero {
+  background: linear-gradient(135deg, #0F766E 0%, #14B8A6 100%);
+  color: #FFFFFF;
+  border-radius: var(--radius-lg);
+  padding: 26px 24px;
+  box-shadow: var(--shadow-md);
+}
+
+.details-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.details-date-label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.details-numbers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 18px;
+  padding: 18px 14px;
+  text-align: center;
+}
+
+.details-num-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.details-num-value {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #FFFFFF;
+  margin: 4px 0;
+}
+
+.details-num-unit {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.details-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.details-info-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.details-info-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.details-info-label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.details-info-value {
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.details-guidance {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  margin: 6px 0 0;
+}
+
+.details-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.details-actions .btn {
+  flex: 1;
+  min-width: 150px;
+}
+
+.delete-confirm-banner {
+  background-color: #FEF2F2;
+  border: 1.5px solid #FECACA;
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.delete-confirm-banner p {
+  margin: 0;
+  font-weight: 600;
+  color: #991B1B;
+}
+
+.details-pager {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .details-num-value {
+    font-size: 2.4rem;
+  }
+}

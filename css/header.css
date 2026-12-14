@@ -1,70 +1,127 @@
-/* Header bar styling with right-corner Login / Sign out action */
+/* Clean Medical Navigation Header */
 .app-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 24px;
-  padding-bottom: 18px;
-  border-bottom: 2px solid var(--border-color);
+  gap: 14px;
+  padding: 12px 18px;
+  margin-bottom: 22px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  box-shadow: var(--shadow-sm);
+  flex-wrap: wrap;
 }
 
 .header-brand {
   display: flex;
   align-items: center;
   gap: 12px;
+  min-width: 0;
 }
 
 .header-icon {
-  width: 46px;
-  height: 46px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #1a73e8, #0ea5e9);
-  color: #ffffff;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: #FFFFFF;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   font-weight: 800;
   flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
 }
 
 .header-title {
   margin: 0;
-  font-size: 1.45rem;
+  font-size: 1.18rem;
   font-weight: 800;
-  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  line-height: 1.2;
 }
 
 .header-subtitle {
   margin: 2px 0 0;
-  font-size: 0.95rem;
+  font-size: 0.85rem;
   color: var(--text-muted);
 }
 
-.header-actions {
+.header-right {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 
-.sync-pill {
-  font-size: 0.9rem;
-  color: #166534;
-  background-color: #dcfce7;
-  padding: 6px 14px;
-  border-radius: 999px;
-  font-weight: 600;
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
-@media (max-width: 620px) {
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-link:hover {
+  background-color: var(--bg-subtle);
+  color: var(--primary);
+}
+
+.nav-link.active {
+  background-color: #CCFBF1;
+  color: var(--primary-dark);
+}
+
+.header-auth-btn {
+  min-height: 44px;
+  padding: 8px 18px;
+  font-size: 0.96rem;
+}
+
+.sync-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background-color: #D1FAE5;
+  color: #065F46;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.sync-dot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--success);
+}
+
+@media (max-width: 640px) {
   .app-header {
-    flex-direction: column;
-    align-items: stretch;
+    padding: 12px 14px;
+    gap: 12px;
   }
 
-  .header-actions {
-    justify-content: flex-end;
+  .header-right {
+    width: 100%;
+    justify-content: space-between;
+    padding-top: 8px;
+    border-top: 1px solid var(--border-color);
   }
 }

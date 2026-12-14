@@ -1,35 +1,159 @@
-/* Home page primary action banner & guest notice */
-.home-action-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px;
+/* Homepage Hero Greeting, Latest Reading Glass Card & Primary CTA */
+.hero-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0F766E 0%, #0D9488 55%, #14B8A6 100%);
+  color: #FFFFFF;
+  border-radius: var(--radius-lg);
+  padding: 26px 22px;
+  box-shadow: var(--shadow-md);
 }
 
-.home-action-text h2 {
-  margin: 0 0 4px;
-  font-size: 1.35rem;
+.hero-card::after {
+  content: "";
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  pointer-events: none;
 }
 
-.home-action-text p {
+.hero-greeting {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 20px;
+}
+
+.hero-greeting h2 {
   margin: 0;
-  color: var(--text-secondary);
-  font-size: 1rem;
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
 }
 
-.guest-banner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px;
-  background-color: #eff6ff;
-  border-color: #bfdbfe;
-}
-
-.guest-banner p {
-  margin: 0;
-  color: var(--text-primary);
+.hero-greeting p {
+  margin: 4px 0 0;
   font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Subtle Glassmorphism Panel for Latest Reading */
+.hero-reading-panel {
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 20px;
+  padding: 20px;
+}
+
+.hero-reading-label {
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.88);
+  margin-bottom: 8px;
+}
+
+.hero-reading-main {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hero-bp-value {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.hero-bp-unit {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.hero-reading-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.hero-pulse {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.hero-empty-text {
+  margin: 0;
+  font-size: 1.08rem;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* Primary Quick Action Button */
+.quick-action-btn {
+  width: 100%;
+  min-height: 62px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  border-radius: 18px;
+}
+
+/* Recent Readings Section Header */
+.section-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.section-header-row .section-heading {
+  margin: 0;
+}
+
+.view-all-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--primary);
+  padding: 6px 10px;
+  border-radius: 10px;
+}
+
+.view-all-link:hover {
+  background-color: #CCFBF1;
+}
+
+@media (min-width: 640px) {
+  .hero-card {
+    padding: 32px 30px;
+  }
+
+  .hero-greeting h2 {
+    font-size: 2rem;
+  }
+
+  .hero-bp-value {
+    font-size: 3rem;
+  }
 }

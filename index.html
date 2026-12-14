@@ -3,44 +3,49 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Blood Pressure Monitor — Home</title>
+  <title>BP Monitor — Your Blood Pressure Health</title>
 
-  <!-- Modular Stylesheets -->
   <link rel="stylesheet" href="./css/base.css" />
   <link rel="stylesheet" href="./css/header.css" />
   <link rel="stylesheet" href="./css/home.css" />
   <link rel="stylesheet" href="./css/summary.css" />
-  <link rel="stylesheet" href="./css/history-table.css" />
+  <link rel="stylesheet" href="./css/timeline.css" />
 
-  <!-- Google Identity Services -->
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
   <div class="app-container">
-    <!-- Header with Right-Corner Login / Sign Out -->
     <header id="app-header" class="app-header"></header>
 
     <main class="app-main">
-      <!-- Primary Action Bar: Open Dedicated Add Reading Page -->
-      <section class="card home-action-bar">
-        <div class="home-action-text">
-          <h2>Track Your Blood Pressure</h2>
-          <p>Keep a simple daily log saved privately in your Google Drive.</p>
-        </div>
-        <a href="./add-reading.html" class="btn btn-primary btn-lg" id="add-reading-link">
+      <!-- Greeting & Latest Reading Hero -->
+      <section id="hero-section"></section>
+
+      <!-- Primary Quick Action -->
+      <section>
+        <a href="./add-reading.html" class="btn btn-primary btn-lg quick-action-btn" id="add-reading-btn">
           + Add New Reading
         </a>
       </section>
 
-      <!-- Summary Cards -->
-      <section id="summary-section" class="summary-section"></section>
+      <!-- 4 Essential Health Summary Cards -->
+      <section aria-label="Health Summary">
+        <h3 class="section-heading">Health Summary</h3>
+        <div id="summary-section"></div>
+      </section>
 
-      <!-- History Table -->
-      <section id="history-section" class="card history-section"></section>
+      <!-- Recent Readings Preview -->
+      <section aria-label="Recent Readings">
+        <div class="section-header-row">
+          <h3 class="section-heading">Recent Readings</h3>
+          <a href="./history.html" class="view-all-link">View Full History →</a>
+        </div>
+        <p id="home-status" class="status-message info hidden" role="status"></p>
+        <div id="recent-timeline-section"></div>
+      </section>
     </main>
   </div>
 
-  <!-- Home Page Controller -->
   <script type="module" src="./js/pages/homePage.js"></script>
 </body>
 </html>

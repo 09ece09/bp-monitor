@@ -1,23 +1,33 @@
-/* Design tokens, reset, and senior-friendly accessible base styles */
+/* Design tokens, reset, typography, and accessible controls */
 :root {
-  --bg-page: #f4f7fb;
-  --bg-surface: #ffffff;
-  --bg-subtle: #f1f5f9;
-  --text-primary: #0f172a;
+  /* Medical Palette */
+  --primary: #0F766E;
+  --primary-light: #14B8A6;
+  --primary-dark: #115E59;
+  --accent: #2563EB;
+  --accent-hover: #1D4ED8;
+  --success: #10B981;
+  --warning: #F59E0B;
+  --danger: #EF4444;
+
+  /* Surfaces & Text */
+  --bg-page: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F1F5F9;
+  --text-primary: #0F172A;
   --text-secondary: #334155;
-  --text-muted: #475569;
-  --border-color: #cbd5e1;
-  --primary: #1a73e8;
-  --primary-hover: #1557b0;
-  --danger: #b91c1c;
-  --danger-hover: #991b1b;
-  --success: #15803d;
-  --warning: #b45309;
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.07);
-  --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --text-muted: #64748B;
+  --border-color: #E2E8F0;
+
+  /* Radius & Elevation */
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
+  --shadow-primary: 0 10px 24px rgba(15, 118, 110, 0.24);
+
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 *,
@@ -26,13 +36,17 @@
   box-sizing: border-box;
 }
 
+html,
 body {
   margin: 0;
+  padding: 0;
+  max-width: 100%;
+  overflow-x: hidden;
   font-family: var(--font-sans);
   font-size: 18px;
   background-color: var(--bg-page);
   color: var(--text-primary);
-  line-height: 1.6;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -42,79 +56,103 @@ a {
 }
 
 .app-container {
-  max-width: 880px;
+  width: 100%;
+  max-width: 860px;
   margin: 0 auto;
-  padding: 24px 18px 56px;
+  padding: 16px 16px 64px;
 }
 
 .app-main {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 22px;
+  animation: fadeSlideIn 0.28s ease-out;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .card {
   background: var(--bg-surface);
-  border: 1.5px solid var(--border-color);
-  border-radius: var(--radius-md);
-  padding: 26px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 24px;
   box-shadow: var(--shadow-sm);
 }
 
-.card h2,
-.card h3 {
-  margin: 0 0 16px;
+.section-heading {
+  margin: 0 0 14px;
+  font-size: 1.25rem;
   font-weight: 700;
   color: var(--text-primary);
+  letter-spacing: -0.01em;
 }
 
-.card h2 {
-  font-size: 1.45rem;
-}
-
-.card h3 {
-  font-size: 1.25rem;
-}
-
+/* Accessible Senior-Friendly Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 48px;
+  min-height: 50px;
   padding: 12px 22px;
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   font-weight: 600;
   font-family: inherit;
-  border: 2px solid transparent;
+  border: 1.5px solid transparent;
   border-radius: var(--radius-sm);
   cursor: pointer;
-  transition: background-color 0.15s ease, opacity 0.15s ease, border-color 0.15s ease;
+  transition: transform 0.14s ease, box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.985);
 }
 
 .btn:focus-visible {
-  outline: 3px solid #93c5fd;
+  outline: 3px solid rgba(37, 99, 235, 0.4);
   outline-offset: 2px;
 }
 
 .btn:disabled {
-  opacity: 0.55;
+  opacity: 0.5;
   cursor: not-allowed;
 }
 
 .btn-lg {
-  min-height: 54px;
-  padding: 14px 28px;
+  min-height: 58px;
+  padding: 15px 28px;
   font-size: 1.15rem;
+  border-radius: 16px;
 }
 
 .btn-primary {
-  background-color: var(--primary);
-  color: #ffffff;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: #FFFFFF;
+  box-shadow: var(--shadow-primary);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background-color: var(--primary-hover);
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  box-shadow: 0 12px 28px rgba(15, 118, 110, 0.3);
+}
+
+.btn-accent {
+  background-color: var(--accent);
+  color: #FFFFFF;
+}
+
+.btn-accent:hover:not(:disabled) {
+  background-color: var(--accent-hover);
 }
 
 .btn-secondary {
@@ -125,34 +163,33 @@ a {
 
 .btn-secondary:hover:not(:disabled) {
   background-color: var(--bg-subtle);
+  border-color: #CBD5E1;
 }
 
 .btn-danger {
   background-color: var(--danger);
-  color: #ffffff;
+  color: #FFFFFF;
 }
 
 .btn-danger:hover:not(:disabled) {
-  background-color: var(--danger-hover);
+  background-color: #DC2626;
 }
 
-.btn-danger-ghost {
-  background: transparent;
-  color: var(--danger);
-  border-color: #fecaca;
-  min-height: 40px;
-  padding: 6px 14px;
-  font-size: 0.95rem;
+.btn-danger-outline {
+  background-color: #FEF2F2;
+  color: #B91C1C;
+  border-color: #FECACA;
 }
 
-.btn-danger-ghost:hover:not(:disabled) {
-  background-color: #fee2e2;
+.btn-danger-outline:hover:not(:disabled) {
+  background-color: #FEE2E2;
 }
 
 .hidden {
   display: none !important;
 }
 
+/* Status Messages */
 .status-message {
   margin: 12px 0 0;
   font-size: 1rem;
@@ -161,52 +198,71 @@ a {
 }
 
 .status-message.success {
-  color: var(--success);
+  color: #047857;
 }
 
 .status-message.error {
-  color: var(--danger);
+  color: #B91C1C;
 }
 
 .status-message.info {
   color: var(--text-secondary);
 }
 
-/* BP Category Badges */
+/* Medical Status Badges (Normal=Green, Elevated=Blue, High=Orange, Critical=Red) */
 .badge {
-  display: inline-block;
-  padding: 5px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
   border-radius: 999px;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   font-weight: 700;
   white-space: nowrap;
 }
 
+.badge::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
 .badge-normal {
-  background-color: #dcfce7;
-  color: #166534;
+  background-color: #D1FAE5;
+  color: #065F46;
 }
 
 .badge-elevated {
-  background-color: #fef9c3;
-  color: #854d0e;
+  background-color: #DBEAFE;
+  color: #1E40AF;
 }
 
-.badge-stage1 {
-  background-color: #ffedd5;
-  color: #9a3412;
+.badge-high {
+  background-color: #FEF3C7;
+  color: #92400E;
 }
 
-.badge-stage2 {
-  background-color: #fee2e2;
-  color: #991b1b;
-}
-
-.badge-crisis {
-  background-color: #991b1b;
-  color: #ffffff;
+.badge-critical {
+  background-color: #FEE2E2;
+  color: #991B1B;
 }
 
 .back-nav {
-  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+@media (min-width: 640px) {
+  .app-container {
+    padding: 24px 24px 72px;
+  }
+
+  .card {
+    padding: 28px;
+  }
 }

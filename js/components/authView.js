@@ -1,18 +1,18 @@
 /**
- * Auth view component: renders a simple, large Google Sign-In card.
- * Used on login.html and on add-reading.html when the user is not yet signed in.
+ * Reusable Google Sign-In card for login.html and signed-out states on dedicated pages.
  */
 export function renderAuthView(
   container,
   {
     title = 'Sign in with Google',
-    description = 'Sign in with your Google Account to save and view your blood pressure readings safely in your own Google Drive.',
+    description = 'Connect your Google Account to safely save and view your blood pressure readings in your own Google Drive.',
     onSignIn,
     showBackHome = true,
   }
 ) {
   container.innerHTML = `
     <div class="card auth-card">
+      <div class="auth-icon-circle" aria-hidden="true">BP</div>
       <h2>${title}</h2>
       <p class="auth-description">${description}</p>
       <div class="auth-actions">
@@ -21,19 +21,18 @@ export function renderAuthView(
         </button>
         ${
           showBackHome
-            ? `<a href="./index.html" class="btn btn-secondary">← Back to Home</a>`
+            ? `<a href="./index.html" class="btn btn-secondary btn-lg btn-google">← Back to Home</a>`
             : ''
         }
       </div>
       <p id="auth-status" class="status-message info" role="status"></p>
       <p class="auth-privacy-note">
-        Your readings are saved privately inside your own Google Drive. No one else can see them.
+        Your readings are stored privately in your own Google Drive. No one else can see your health data.
       </p>
     </div>
   `;
 
-  const loginBtn = container.querySelector('#login-btn');
-  loginBtn?.addEventListener('click', () => onSignIn?.());
+  container.querySelector('#login-btn')?.addEventListener('click', () => onSignIn?.());
 }
 
 export function setAuthStatus(container, message, type = 'info') {

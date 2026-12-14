@@ -1,16 +1,18 @@
 import { classifyBloodPressure } from '../bpClassifier.js';
+import { escapeHtml } from '../recordUtils.js';
 
 /**
- * Summary cards component: shows latest BP, average BP, average pulse, and total count.
+ * 4 Essential Health Summary Cards:
+ * Latest Reading, Average BP, Average Pulse, Total Records.
  */
 export function renderSummaryCards(container, records) {
   if (!records || records.length === 0) {
     container.innerHTML = `
       <div class="summary-grid">
         <div class="summary-card">
-          <div class="summary-label">Latest BP</div>
+          <div class="summary-label">Latest Reading</div>
           <div class="summary-value">—</div>
-          <div class="summary-meta">No readings yet</div>
+          <div class="summary-meta">mmHg</div>
         </div>
         <div class="summary-card">
           <div class="summary-label">Average BP</div>
@@ -23,9 +25,9 @@ export function renderSummaryCards(container, records) {
           <div class="summary-meta">bpm</div>
         </div>
         <div class="summary-card">
-          <div class="summary-label">Total Logs</div>
+          <div class="summary-label">Total Records</div>
           <div class="summary-value">0</div>
-          <div class="summary-meta">Synced in Drive</div>
+          <div class="summary-meta">Saved in Drive</div>
         </div>
       </div>
     `;
@@ -53,26 +55,26 @@ export function renderSummaryCards(container, records) {
   container.innerHTML = `
     <div class="summary-grid">
       <div class="summary-card">
-        <div class="summary-label">Latest BP</div>
-        <div class="summary-value">${latest.sys}/${latest.dia}</div>
+        <div class="summary-label">Latest Reading</div>
+        <div class="summary-value">${escapeHtml(latest.sys)}/${escapeHtml(latest.dia)}</div>
         <div class="summary-meta">
-          <span class="badge ${latestClass.badgeClass}">${latestClass.label}</span>
+          <span class="badge ${latestClass.badgeClass}">${escapeHtml(latestClass.label)}</span>
         </div>
       </div>
       <div class="summary-card">
         <div class="summary-label">Average BP</div>
         <div class="summary-value">${avgSys}/${avgDia}</div>
-        <div class="summary-meta">mmHg across ${count} logs</div>
+        <div class="summary-meta">mmHg average</div>
       </div>
       <div class="summary-card">
         <div class="summary-label">Average Pulse</div>
-        <div class="summary-value">${avgPulse} bpm</div>
-        <div class="summary-meta">Latest: ${latest.pulse} bpm</div>
+        <div class="summary-value">${avgPulse}</div>
+        <div class="summary-meta">bpm average</div>
       </div>
       <div class="summary-card">
-        <div class="summary-label">Total Logs</div>
+        <div class="summary-label">Total Records</div>
         <div class="summary-value">${count}</div>
-        <div class="summary-meta">Synced in Drive</div>
+        <div class="summary-meta">Saved in Drive</div>
       </div>
     </div>
   `;

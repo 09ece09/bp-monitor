@@ -4,7 +4,7 @@ import { renderHeader } from '../components/header.js';
 import { renderAuthView, setAuthStatus } from '../components/authView.js';
 
 /**
- * Controller for login.html (Dedicated Login page).
+ * Controller for login.html (Dedicated Login Page).
  */
 const elements = {
   header: document.getElementById('app-header'),
@@ -13,8 +13,15 @@ const elements = {
 
 function getNextPageUrl() {
   const params = new URLSearchParams(window.location.search);
-  const next = params.get('next');
-  if (next && (next === 'index.html' || next === 'add-reading.html')) {
+  const next = params.get('next') || '';
+  const allowedPrefixes = [
+    'index.html',
+    'history.html',
+    'add-reading.html',
+    'reading-details.html',
+  ];
+
+  if (allowedPrefixes.some((prefix) => next === prefix || next.startsWith(`${prefix}?`))) {
     return `./${next}`;
   }
   return './index.html';
@@ -23,13 +30,14 @@ function getNextPageUrl() {
 function renderAlreadySignedIn() {
   elements.loginSection.innerHTML = `
     <div class="card auth-card">
+      <div class="auth-icon-circle" aria-hidden="true">✓</div>
       <h2>You are signed in</h2>
       <p class="auth-description">
         Your Google Drive is connected and ready to save your blood pressure readings.
       </p>
       <div class="auth-actions">
-        <a href="./add-reading.html" class="btn btn-primary btn-lg">+ Add New Reading</a>
-        <a href="./index.html" class="btn btn-secondary btn-lg">Go to Home</a>
+        <a href="./add-reading.html" class="btn btn-primary btn-lg btn-google">+ Add New Reading</a>
+        <a href="./index.html" class="btn btn-secondary btn-lg btn-google">Go to Home</a>
       </div>
     </div>
   `;
@@ -39,6 +47,7 @@ function renderPage() {
   const signedIn = isSignedIn();
 
   renderHeader(elements.header, {
+    activePage: '',
     isSignedIn: signedIn,
     hideLoginButton: true,
     onSignOut: () => {
@@ -55,7 +64,7 @@ function renderPage() {
     renderAuthView(elements.loginSection, {
       title: 'Login with Google',
       description:
-        'Click the blue button below to sign in with your Google account and connect your personal Google Drive.',
+        'Tap the button below to sign in with your Google Account and safely sync your blood pressure readings.',
       onSignIn: () => {
         setAuthStatus(elements.loginSection, 'Opening Google Sign-In...', 'info');
         signIn();
