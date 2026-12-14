@@ -42,11 +42,10 @@ function renderPage() {
 
   if (!signedIn) {
     renderAuthView(elements.content, {
-      title: 'Sign in to Manage Settings',
-      description:
-        'Connect your Google Account to inspect your Google Drive sync status or export your readings.',
+      title: 'Account & Sync',
+      description: 'Tap the account icon below to manage sync and exports.',
       onSignIn: () => {
-        setAuthStatus(elements.content, 'Opening Google Sign-In...', 'info');
+        setAuthStatus(elements.content, 'Connecting account...', 'info');
         signIn();
       },
       showBackHome: false,

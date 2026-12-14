@@ -1,28 +1,48 @@
-/* Immersive Apple Health + Oura-Inspired Midnight Hero Section */
+/* =========================================================
+   3D Floating Hero Card (Deep Navy -> Midnight -> Violet)
+   ========================================================= */
 .hero-stage {
   position: relative;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 20px;
-  padding: 24px 20px 22px;
+  gap: 22px;
+  padding: 26px 20px 24px;
   border-radius: var(--radius-xl);
-  background: linear-gradient(145deg, #0B1120 0%, #172038 48%, #222B4C 100%);
+  background: linear-gradient(145deg, #090E1A 0%, #16203A 46%, #2B2462 100%);
   color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-top-color: rgba(255, 255, 255, 0.34);
+  border-left-color: rgba(255, 255, 255, 0.26);
   box-shadow:
-    0 28px 64px -16px rgba(15, 23, 42, 0.45),
-    0 12px 28px -10px rgba(49, 46, 129, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    0 2px 4px rgba(9, 14, 26, 0.18),
+    0 14px 30px -8px rgba(9, 14, 26, 0.36),
+    0 34px 68px -20px rgba(30, 27, 75, 0.5),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.28);
+  transition: transform 0.35s var(--ease-luxury), box-shadow 0.35s var(--ease-luxury);
 }
 
-/* Soft Floating Ambient Orbs (Warm Cardiac Rose + Soft Indigo) */
+@media (hover: hover) and (min-width: 768px) {
+  .hero-stage:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 4px 8px rgba(9, 14, 26, 0.2),
+      0 20px 40px -10px rgba(9, 14, 26, 0.4),
+      0 46px 84px -22px rgba(30, 27, 75, 0.56),
+      inset 1px 1px 0 rgba(255, 255, 255, 0.28),
+      inset 0 -3px 0 rgba(0, 0, 0, 0.28);
+  }
+}
+
+/* Ambient Light Orbs (Violet + Indigo) */
 .hero-orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(76px);
+  filter: blur(80px);
   pointer-events: none;
-  opacity: 0.34;
+  opacity: 0.38;
   animation: orbFloat 12s ease-in-out infinite alternate;
 }
 
@@ -31,7 +51,7 @@
   height: 300px;
   top: -110px;
   right: -70px;
-  background: #F43F5E;
+  background: #7C3AED;
 }
 
 .hero-orb-2 {
@@ -39,17 +59,13 @@
   height: 280px;
   bottom: -110px;
   left: -60px;
-  background: #6366F1;
+  background: #4F46E5;
   animation-delay: -5s;
 }
 
 @keyframes orbFloat {
-  from {
-    transform: translate(0, 0) scale(1);
-  }
-  to {
-    transform: translate(-18px, 14px) scale(1.08);
-  }
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(-18px, 14px) scale(1.08); }
 }
 
 .hero-top-row {
@@ -65,7 +81,7 @@
 .hero-greeting-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 4vw, 2.35rem);
+  font-size: clamp(1.65rem, 4vw, 2.35rem);
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.15;
@@ -74,9 +90,9 @@
 
 .hero-greeting-sub {
   margin: 6px 0 0;
-  font-size: 1.05rem;
+  font-size: 1rem;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.86);
+  color: rgba(255, 255, 255, 0.82);
 }
 
 .hero-date-chip {
@@ -84,35 +100,52 @@
   align-items: center;
   padding: 8px 16px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.08));
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  font-size: 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 6px 14px -6px rgba(0, 0, 0, 0.35);
+  font-size: 0.88rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.95);
+  color: rgba(255, 255, 255, 0.94);
 }
 
-/* Main Frosted-Glass Latest Reading Centerpiece */
+/* Inner Elevated 3D Glass Blood Pressure Card */
 .hero-showcase {
   position: relative;
   z-index: 2;
-  background: rgba(255, 255, 255, 0.15);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 26px;
-  padding: 22px 20px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.17) 0%, rgba(255, 255, 255, 0.07) 100%);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-top-color: rgba(255, 255, 255, 0.42);
+  border-left-color: rgba(255, 255, 255, 0.34);
+  border-radius: 24px;
+  padding: 24px 20px;
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.22),
+    0 14px 32px -10px rgba(0, 0, 0, 0.38);
+  transition: transform 0.3s var(--ease-luxury), box-shadow 0.3s var(--ease-luxury);
+}
+
+@media (hover: hover) and (min-width: 768px) {
+  .hero-showcase:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      inset 1px 1px 0 rgba(255, 255, 255, 0.36),
+      inset 0 -2px 0 rgba(0, 0, 0, 0.22),
+      0 20px 42px -12px rgba(0, 0, 0, 0.45);
+  }
 }
 
 .hero-showcase-eyebrow {
   font-family: var(--font-display);
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: rgba(255, 255, 255, 0.84);
+  color: rgba(255, 255, 255, 0.82);
   margin-bottom: 14px;
 }
 
@@ -124,6 +157,10 @@
   gap: 20px;
 }
 
+.hero-bp-placeholder {
+  opacity: 0.56;
+}
+
 .hero-bp-numbers {
   display: flex;
   flex-direction: column;
@@ -133,7 +170,7 @@
 }
 
 .hero-sys {
-  font-size: clamp(3.6rem, 11vw, 5.2rem);
+  font-size: clamp(3.3rem, 10vw, 5rem);
   font-weight: 800;
   letter-spacing: -0.04em;
   color: #FFFFFF;
@@ -147,22 +184,22 @@
 }
 
 .hero-slash {
-  font-size: clamp(1.9rem, 5vw, 2.6rem);
+  font-size: clamp(1.75rem, 4.5vw, 2.5rem);
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.65);
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .hero-dia {
-  font-size: clamp(2.8rem, 8.5vw, 4.1rem);
+  font-size: clamp(2.5rem, 8vw, 4rem);
   font-weight: 800;
   letter-spacing: -0.04em;
   color: rgba(255, 255, 255, 0.96);
 }
 
 .hero-unit {
-  font-size: 1.05rem;
+  font-size: 1rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(255, 255, 255, 0.8);
   margin-left: 4px;
 }
 
@@ -170,55 +207,70 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 14px;
+  gap: 12px;
 }
 
 .hero-pulse-pill {
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  padding: 8px 16px 8px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 8px 16px -6px rgba(0, 0, 0, 0.3);
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: 1.08rem;
   font-weight: 700;
   color: #FFFFFF;
 }
 
 .hero-pulse-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  background: rgba(244, 63, 94, 0.24);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(244, 63, 94, 0.26);
   color: #FDA4AF;
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
-/* Placeholder "-- / --" display (signed out or no readings yet) */
-.hero-bp-placeholder {
-  opacity: 0.55;
-}
-
-.hero-white-btn {
-  background: #FFFFFF;
-  color: var(--primary-dark);
-  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
-}
-
-.hero-white-btn:hover {
-  background: #F8FAFC;
-}
-
-/* Inline hero call-to-action (always visible, never covers content) */
+/* Signed-in Hero Action Row */
 .hero-cta-row {
   position: relative;
   z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.hero-white-btn {
+  background: linear-gradient(180deg, #FFFFFF 0%, #EFF2FA 100%);
+  color: var(--primary-dark);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    inset 0 -3px 0 rgba(15, 23, 42, 0.12),
+    0 14px 30px -8px rgba(0, 0, 0, 0.4);
+}
+
+.hero-white-btn:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    inset 0 -3px 0 rgba(15, 23, 42, 0.12),
+    0 20px 38px -8px rgba(0, 0, 0, 0.46);
+}
+
+.hero-white-btn:active {
+  transform: translateY(2px);
 }
 
 .hero-cta-btn {
   width: 100%;
-  min-height: 60px;
-  font-size: 1.12rem;
+  min-height: 58px;
+  font-size: 1.08rem;
   border-radius: 18px;
 }
 
@@ -235,52 +287,59 @@
   line-height: 1;
 }
 
-/* Section Header Row */
+/* Section Header & 3D View All Pill */
 .section-header-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .view-all-link {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-height: 42px;
   font-family: var(--font-display);
-  font-size: 0.98rem;
+  font-size: 0.92rem;
   font-weight: 700;
   color: var(--primary);
-  padding: 8px 14px;
-  border-radius: 12px;
-  transition: background-color 0.18s ease;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F1F4FB 100%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: var(--edge), var(--bevel-light), 0 6px 14px -6px rgba(15, 23, 42, 0.14);
+  transition: transform 0.18s var(--ease-luxury), box-shadow 0.18s var(--ease-luxury), color 0.18s ease;
 }
 
 .view-all-link:hover {
-  background-color: rgba(79, 70, 229, 0.1);
+  color: var(--secondary);
+  transform: translateY(-2px);
+  box-shadow: var(--edge), var(--bevel-light), 0 12px 22px -8px rgba(15, 23, 42, 0.18);
 }
 
-@media (min-width: 720px) {
+.view-all-link:active {
+  transform: translateY(2px);
+}
+
+@media (min-width: 768px) {
   .hero-stage {
-    min-height: clamp(440px, 58vh, 560px);
     gap: 26px;
-    padding: 38px 38px 34px;
+    padding: 36px 38px 32px;
   }
-
-  .hero-cta-btn {
-    width: auto;
-    min-width: 300px;
-    align-self: flex-start;
-  }
-
 
   .hero-showcase {
-    padding: 32px 34px;
+    padding: 30px 32px;
   }
 
   .hero-vitals-side {
     align-items: flex-end;
+  }
+
+  .hero-cta-btn {
+    width: auto;
+    min-width: 280px;
   }
 }

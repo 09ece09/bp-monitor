@@ -1,4 +1,6 @@
-/* Premium Timeline Cards for Recent Readings & History */
+/* =========================================================
+   3D Floating Timeline Cards
+   ========================================================= */
 .history-toolbar {
   display: flex;
   align-items: center;
@@ -17,7 +19,7 @@
 .timeline-list {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 
 .timeline-card {
@@ -27,14 +29,18 @@
   justify-content: space-between;
   gap: 16px;
   padding: 20px 22px;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--border-color);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(246, 248, 255, 0.94) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.88);
   border-radius: 22px;
-  box-shadow: var(--shadow-xs);
+  box-shadow:
+    var(--edge),
+    inset 1px 1px 0 #FFFFFF,
+    inset 0 -2px 0 rgba(15, 23, 42, 0.05),
+    var(--layer-2);
   overflow: hidden;
-  transition: transform 0.22s var(--ease-luxury), box-shadow 0.24s var(--ease-luxury), border-color 0.2s ease;
+  transition: transform 0.25s var(--ease-luxury), box-shadow 0.25s var(--ease-luxury);
 }
 
 .timeline-card::before {
@@ -45,7 +51,7 @@
   bottom: 14px;
   width: 5px;
   border-radius: 0 6px 6px 0;
-  background: var(--primary);
+  background: var(--secondary);
 }
 
 .timeline-card.status-normal::before { background: var(--success); }
@@ -53,10 +59,19 @@
 .timeline-card.status-high::before { background: var(--warning); }
 .timeline-card.status-critical::before { background: var(--danger); }
 
-.timeline-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--border-strong);
+@media (hover: hover) and (min-width: 768px) {
+  .timeline-card:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      var(--edge),
+      inset 1px 1px 0 #FFFFFF,
+      inset 0 -2px 0 rgba(15, 23, 42, 0.05),
+      var(--layer-3);
+  }
+}
+
+.timeline-card:active {
+  transform: translateY(1px);
 }
 
 .timeline-card-body {
@@ -77,7 +92,7 @@
 }
 
 .timeline-datetime {
-  font-size: 0.94rem;
+  font-size: 0.9rem;
   font-weight: 600;
   color: var(--text-muted);
 }
@@ -86,13 +101,13 @@
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 14px;
 }
 
 .timeline-bp {
   font-family: var(--font-display);
   font-variant-numeric: tabular-nums;
-  font-size: 1.75rem;
+  font-size: 1.7rem;
   font-weight: 800;
   letter-spacing: -0.03em;
   color: var(--text-primary);
@@ -100,21 +115,21 @@
 }
 
 .timeline-bp-unit {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
   color: var(--text-muted);
   margin-left: 4px;
 }
 
 .timeline-pulse {
-  font-size: 1rem;
+  font-size: 0.98rem;
   font-weight: 600;
   color: var(--text-secondary);
 }
 
 .timeline-note {
   margin: 0;
-  font-size: 0.94rem;
+  font-size: 0.92rem;
   color: var(--text-muted);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -125,30 +140,37 @@
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: var(--bg-subtle);
+  background: linear-gradient(180deg, #FFFFFF 0%, #EFF2FA 100%);
   color: var(--primary);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: var(--edge), var(--bevel-light), 0 4px 10px -4px rgba(15, 23, 42, 0.14);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  font-size: 1.2rem;
+  font-size: 1.14rem;
   font-weight: 700;
-  transition: transform 0.2s var(--ease-luxury), background-color 0.2s ease, color 0.2s ease;
+  transition: transform 0.2s var(--ease-luxury), background 0.2s ease, color 0.2s ease;
 }
 
 .timeline-card:hover .timeline-arrow {
-  background: linear-gradient(135deg, var(--primary), var(--accent));
+  background: linear-gradient(135deg, #1E1B4B, #4F46E5, #7C3AED);
   color: #FFFFFF;
   transform: translateX(3px);
 }
 
 .empty-state-card {
   text-align: center;
-  padding: 40px 24px;
+  padding: 34px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
 }
 
 .empty-state-card p {
-  margin: 0 0 20px;
-  color: var(--text-secondary);
-  font-size: 1.06rem;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 1rem;
+  max-width: 400px;
 }

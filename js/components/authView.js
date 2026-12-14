@@ -1,39 +1,40 @@
 /**
- * Reusable Google Sign-In card for login.html and signed-out states on dedicated pages.
+ * Reusable Account Access card for login.html and signed-out states on dedicated pages.
+ * Uses a single floating account icon button without redundant text.
  */
-const PULSE_EMBLEM_SVG = `
-  <svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <path d="M3 12h4l2.2-6 4 12 2.3-6H21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+const ACCOUNT_SVG = `
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <circle cx="12" cy="8.5" r="3.75" stroke="currentColor" stroke-width="2.1"/>
+    <path d="M5 19.5c1.4-3.2 4.1-4.75 7-4.75s5.6 1.55 7 4.75" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
   </svg>
 `;
 
 export function renderAuthView(
   container,
   {
-    title = 'Sign in with Google',
-    description = 'Connect your Google Account to safely save and view your blood pressure readings in your own Google Drive.',
+    title = 'Account Access',
+    description = 'Tap the account icon below to continue.',
     onSignIn,
     showBackHome = true,
   }
 ) {
   container.innerHTML = `
     <div class="auth-card">
-      <div class="auth-icon-circle">${PULSE_EMBLEM_SVG}</div>
       <h2>${title}</h2>
       <p class="auth-description">${description}</p>
       <div class="auth-actions">
-        <button id="login-btn" type="button" class="btn btn-primary btn-lg btn-google">
-          Sign in with Google
+        <button id="login-btn" type="button" class="account-icon-btn account-icon-btn-lg" aria-label="Account sign in" title="Account sign in">
+          ${ACCOUNT_SVG}
         </button>
         ${
           showBackHome
-            ? `<a href="./index.html" class="btn btn-secondary btn-lg btn-google">← Back to Home</a>`
+            ? `<a href="./index.html" class="btn btn-secondary">← Back to Home</a>`
             : ''
         }
       </div>
       <p id="auth-status" class="status-message info" role="status"></p>
       <p class="auth-privacy-note">
-        Your readings are stored privately inside your own Google Drive. No one else can see your health data.
+        Your readings remain private in your personal cloud storage.
       </p>
     </div>
   `;

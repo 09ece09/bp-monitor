@@ -12,6 +12,13 @@ const BRAND_SVG = `
   </svg>
 `;
 
+const ACCOUNT_SVG = `
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <circle cx="12" cy="8.5" r="3.75" stroke="currentColor" stroke-width="2.1"/>
+    <path d="M5 19.5c1.4-3.2 4.1-4.75 7-4.75s5.6 1.55 7 4.75" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+  </svg>
+`;
+
 export function renderHeader(
   container,
   {
@@ -45,7 +52,7 @@ export function renderHeader(
     : hideLoginButton
       ? ''
       : `
-      <a href="${loginHref}" class="btn btn-primary header-auth-btn" id="header-login-btn">Login</a>
+      <a href="${loginHref}" class="account-icon-btn" id="header-login-btn" aria-label="Account sign in" title="Account sign in">${ACCOUNT_SVG}</a>
     `;
 
   container.innerHTML = `

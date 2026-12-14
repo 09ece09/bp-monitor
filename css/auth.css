@@ -1,58 +1,42 @@
-/* Dedicated Login Page */
+/* =========================================================
+   3D Floating Auth / Account Access Card
+   ========================================================= */
 .auth-card {
   text-align: center;
   padding: 46px 26px;
-  background: rgba(255, 255, 255, 0.88);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(246, 248, 255, 0.9) 100%);
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
-  border: 1px solid rgba(255, 255, 255, 0.95);
+  border: 1px solid var(--rim-light);
   border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-md);
-}
-
-.auth-icon-circle {
-  width: 74px;
-  height: 74px;
-  margin: 0 auto 20px;
-  border-radius: 22px;
-  background: linear-gradient(135deg, #E11D48 0%, #F43F5E 60%, #FB7185 100%);
-  color: #FFFFFF;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 16px 32px -8px rgba(225, 29, 72, 0.42);
+  box-shadow: var(--edge), var(--layer-2), var(--rim-inset);
 }
 
 .auth-card h2 {
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   font-family: var(--font-display);
-  font-size: 1.75rem;
+  font-size: 1.65rem;
   font-weight: 800;
   letter-spacing: -0.02em;
 }
 
 .auth-description {
   margin: 0 auto 28px;
-  max-width: 480px;
-  color: var(--text-secondary);
-  font-size: 1.06rem;
+  max-width: 420px;
+  color: var(--text-muted);
+  font-size: 1rem;
 }
 
 .auth-actions {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
-}
-
-.btn-google {
-  width: 100%;
-  max-width: 340px;
+  gap: 18px;
 }
 
 .auth-privacy-note {
-  margin: 24px auto 0;
-  max-width: 460px;
-  font-size: 0.94rem;
+  margin: 22px auto 0;
+  max-width: 420px;
+  font-size: 0.9rem;
   color: var(--text-muted);
 }

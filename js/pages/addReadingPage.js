@@ -111,11 +111,10 @@ async function renderPage() {
     elements.authSection.classList.remove('hidden');
 
     renderAuthView(elements.authSection, {
-      title: isEditMode ? 'Sign in to Edit Reading' : 'Sign in to Add a New Reading',
-      description:
-        'Please sign in with your Google Account so your blood pressure reading can be saved safely in your Google Drive.',
+      title: isEditMode ? 'Edit Reading' : 'Add New Reading',
+      description: 'Tap the account icon below to continue.',
       onSignIn: () => {
-        setAuthStatus(elements.authSection, 'Opening Google Sign-In...', 'info');
+        setAuthStatus(elements.authSection, 'Connecting account...', 'info');
         signIn();
       },
       showBackHome: false,

@@ -64,11 +64,10 @@ function renderPage() {
     renderAlreadySignedIn();
   } else {
     renderAuthView(elements.loginSection, {
-      title: 'Login with Google',
-      description:
-        'Tap the button below to sign in with your Google Account and safely sync your blood pressure readings.',
+      title: 'Account Access',
+      description: 'Tap the account icon below to access your readings.',
       onSignIn: () => {
-        setAuthStatus(elements.loginSection, 'Opening Google Sign-In...', 'info');
+        setAuthStatus(elements.loginSection, 'Connecting account...', 'info');
         signIn();
       },
       showBackHome: true,

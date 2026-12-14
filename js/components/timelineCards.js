@@ -36,8 +36,7 @@ export function renderTimelineCards(
   if (!isSignedIn) {
     container.innerHTML = `
       <div class="glass-panel empty-state-card">
-        <p>Sign in with your Google Account to view your saved blood pressure timeline.</p>
-        <a href="./login.html" class="btn btn-primary btn-lg">Login with Google</a>
+        <p>No readings to display yet.</p>
       </div>
     `;
     return;

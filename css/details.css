@@ -2,11 +2,17 @@
 .details-hero {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(145deg, #0B1120 0%, #172038 50%, #222B4C 100%);
+  background: linear-gradient(145deg, #090E1A 0%, #16203A 46%, #2B2462 100%);
   color: #FFFFFF;
   border-radius: var(--radius-xl);
   padding: 28px 24px;
-  box-shadow: 0 24px 52px -16px rgba(15, 23, 42, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-top-color: rgba(255, 255, 255, 0.34);
+  box-shadow:
+    0 14px 30px -8px rgba(9, 14, 26, 0.36),
+    0 34px 68px -20px rgba(30, 27, 75, 0.48),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.28);
 }
 
 .details-hero-top {

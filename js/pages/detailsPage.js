@@ -207,10 +207,10 @@ async function loadAndRender() {
     elements.detailsContent.classList.add('hidden');
     elements.authSection.classList.remove('hidden');
     renderAuthView(elements.authSection, {
-      title: 'Sign in to View Reading Details',
-      description: 'Sign in with your Google Account to view your saved blood pressure reading.',
+      title: 'Reading Details',
+      description: 'Tap the account icon below to view this reading.',
       onSignIn: () => {
-        setAuthStatus(elements.authSection, 'Opening Google Sign-In...', 'info');
+        setAuthStatus(elements.authSection, 'Connecting account...', 'info');
         signIn();
       },
       showBackHome: true,

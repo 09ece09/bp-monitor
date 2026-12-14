@@ -1,39 +1,73 @@
-/* Luxury Medical-Fintech Design System */
+/* =========================================================
+   BP Monitor — 3D Luxury Healthcare SaaS Design System
+   Deep Navy · Midnight Blue · Indigo · Violet · White Glass
+   ========================================================= */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
 
 :root {
-  /* Aesthetic Cardiac & Modern Health Palette (Apple Health + Oura + Withings inspired) */
+  /* Deep Navy · Indigo · Violet · Midnight Blue Palette */
+  --navy-deep: #090E1A;
+  --midnight: #16203A;
   --primary: #3730A3;
   --primary-dark: #1E1B4B;
   --secondary: #4F46E5;
+  --violet: #7C3AED;
   --accent: #6366F1;
   --heart-rose: #E11D48;
-  --heart-rose-soft: #FB7185;
+
+  /* Soft Healthcare Status Colors */
   --success: #16A34A;
   --elevated: #2563EB;
   --warning: #D97706;
   --danger: #DC2626;
 
-  --bg-page: #F6F7FB;
+  /* Surfaces */
+  --bg-page: #EEF1F9;
   --bg-surface: #FFFFFF;
   --bg-glass: rgba(255, 255, 255, 0.84);
-  --bg-subtle: #F1F3F9;
+  --bg-subtle: #F1F4FB;
 
+  /* Text */
   --text-primary: #0F172A;
   --text-secondary: #334155;
   --text-muted: #64748B;
   --border-color: rgba(148, 163, 184, 0.22);
-  --border-strong: rgba(79, 70, 229, 0.26);
+  --border-strong: rgba(79, 70, 229, 0.28);
 
+  /* Consistent Radius Scale */
   --radius-sm: 14px;
-  --radius-md: 22px;
-  --radius-lg: 28px;
-  --radius-xl: 34px;
+  --radius-md: 20px;
+  --radius-lg: 26px;
+  --radius-xl: 32px;
 
-  --shadow-xs: 0 2px 8px rgba(15, 23, 42, 0.04);
-  --shadow-sm: 0 8px 24px rgba(15, 23, 42, 0.06);
-  --shadow-md: 0 18px 44px rgba(15, 23, 42, 0.09);
-  --shadow-glow: 0 16px 36px -8px rgba(55, 48, 163, 0.38), 0 8px 18px -6px rgba(99, 102, 241, 0.28);
+  /* 3D Elevation & Specular Rim System */
+  --rim-light: rgba(255, 255, 255, 0.65);
+  --rim-inset: inset 1px 1px 0 rgba(255, 255, 255, 0.8);
+  --edge: 0 0 0 1px rgba(15, 23, 42, 0.05);
+
+  --layer-1:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 4px 8px -2px rgba(15, 23, 42, 0.06),
+    0 10px 18px -6px rgba(15, 23, 42, 0.09);
+  --layer-2:
+    0 2px 4px rgba(15, 23, 42, 0.05),
+    0 8px 16px -4px rgba(15, 23, 42, 0.08),
+    0 20px 36px -12px rgba(15, 23, 42, 0.14);
+  --layer-3:
+    0 4px 8px rgba(15, 23, 42, 0.06),
+    0 14px 28px -6px rgba(15, 23, 42, 0.12),
+    0 32px 60px -16px rgba(15, 23, 42, 0.2);
+
+  --shadow-xs: var(--layer-1);
+  --shadow-sm: var(--layer-2);
+  --shadow-md: var(--layer-3);
+  --shadow-glow:
+    0 12px 26px -6px rgba(79, 70, 229, 0.48),
+    0 6px 14px -4px rgba(124, 58, 237, 0.34);
+
+  /* Tactile 3D Bevels */
+  --bevel-light: inset 0 1px 0 #FFFFFF, inset 0 -2px 0 rgba(15, 23, 42, 0.06);
+  --bevel-dark: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -3px 0 rgba(9, 14, 26, 0.34);
 
   --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
   --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -53,17 +87,17 @@ body {
   max-width: 100%;
   overflow-x: hidden;
   font-family: var(--font-sans);
-  font-size: 18px;
+  font-size: 17px;
   color: var(--text-primary);
   background-color: var(--bg-page);
   background-image:
-    radial-gradient(circle at 12% 0%, rgba(99, 102, 241, 0.08), transparent 44%),
-    radial-gradient(circle at 88% 4%, rgba(244, 63, 94, 0.07), transparent 40%);
-  background-attachment: scroll;
+    radial-gradient(circle at 8% -4%, rgba(79, 70, 229, 0.12), transparent 44%),
+    radial-gradient(circle at 92% 0%, rgba(124, 58, 237, 0.1), transparent 40%),
+    radial-gradient(circle at 50% 108%, rgba(99, 102, 241, 0.07), transparent 48%);
   line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  -webkit-font-smoothing: antialiased;
 }
 
 a {
@@ -71,7 +105,6 @@ a {
   text-decoration: none;
 }
 
-/* Android Chrome & iOS: remove grey tap flash and 300ms double-tap delay */
 a,
 button,
 input,
@@ -80,17 +113,18 @@ textarea {
   touch-action: manipulation;
 }
 
+/* ---------- Layout ---------- */
 .app-container {
   width: 100%;
-  max-width: 960px;
+  max-width: 1100px;
   margin: 0 auto;
-  padding: 10px 14px calc(116px + env(safe-area-inset-bottom));
+  padding: 12px 14px calc(124px + env(safe-area-inset-bottom));
 }
 
 .app-main {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 24px;
   animation: pageReveal 0.45s var(--ease-luxury) both;
 }
 
@@ -105,29 +139,32 @@ textarea {
   }
 }
 
-/* Luxury Surface Panel */
+/* ---------- Suspended 3D Glass Surfaces ---------- */
+.card,
 .glass-panel {
-  background: var(--bg-glass);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  position: relative;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(246, 248, 255, 0.9) 100%);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  border: 1px solid var(--rim-light);
   border-radius: var(--radius-lg);
-  padding: 26px;
+  padding: 22px;
+  box-shadow: var(--edge), var(--layer-2), var(--rim-inset);
+  transition: transform 0.3s var(--ease-luxury), box-shadow 0.3s var(--ease-luxury);
+  will-change: transform;
 }
 
-.card {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  padding: 26px;
-  box-shadow: var(--shadow-sm);
+@media (hover: hover) and (min-width: 768px) {
+  .glass-panel:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--edge), var(--layer-3), var(--rim-inset);
+  }
 }
 
 .section-heading {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: 1.3rem;
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--text-primary);
@@ -135,27 +172,31 @@ textarea {
 
 .section-sub {
   margin: 4px 0 0;
-  font-size: 0.96rem;
+  font-size: 0.94rem;
   color: var(--text-muted);
 }
 
-/* Premium Buttons */
+/* ---------- 3D Tactile Floating Buttons ---------- */
 .btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 50px;
-  padding: 12px 24px;
+  min-height: 48px;
+  padding: 12px 22px;
   font-family: var(--font-display);
   font-size: 1rem;
   font-weight: 700;
   letter-spacing: -0.01em;
-  border: 1.5px solid transparent;
+  border: 1px solid transparent;
   border-radius: 16px;
   cursor: pointer;
-  transition: transform 0.2s var(--ease-luxury), box-shadow 0.25s var(--ease-luxury), background 0.2s ease, border-color 0.2s ease;
-  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.18s var(--ease-luxury),
+    box-shadow 0.2s var(--ease-luxury),
+    background 0.2s ease,
+    color 0.2s ease;
 }
 
 .btn:hover:not(:disabled) {
@@ -163,11 +204,12 @@ textarea {
 }
 
 .btn:active:not(:disabled) {
-  transform: translateY(0) scale(0.985);
+  transform: translateY(2px);
+  transition-duration: 0.06s;
 }
 
 .btn:focus-visible {
-  outline: 3px solid rgba(79, 70, 229, 0.4);
+  outline: 3px solid rgba(124, 58, 237, 0.4);
   outline-offset: 3px;
 }
 
@@ -177,102 +219,184 @@ textarea {
 }
 
 .btn-lg {
-  min-height: 58px;
-  padding: 15px 30px;
-  font-size: 1.12rem;
+  min-height: 56px;
+  padding: 14px 28px;
+  font-size: 1.08rem;
   border-radius: 18px;
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #1E293B 0%, #3730A3 55%, #4F46E5 100%);
+  background: linear-gradient(135deg, #1E1B4B 0%, #4F46E5 55%, #7C3AED 100%);
   color: #FFFFFF;
-  box-shadow: var(--shadow-glow);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: var(--bevel-dark), var(--shadow-glow);
 }
 
 .btn-primary:hover:not(:disabled) {
-  box-shadow: 0 20px 42px -8px rgba(55, 48, 163, 0.48), 0 10px 22px -6px rgba(79, 70, 229, 0.35);
+  box-shadow:
+    var(--bevel-dark),
+    0 18px 34px -6px rgba(79, 70, 229, 0.54),
+    0 8px 18px -4px rgba(124, 58, 237, 0.38);
+}
+
+.btn-primary:active:not(:disabled) {
+  box-shadow: inset 0 -1px 0 rgba(9, 14, 26, 0.35), 0 2px 4px rgba(30, 27, 75, 0.3);
 }
 
 .btn-secondary {
-  background: rgba(255, 255, 255, 0.9);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F1F4FB 100%);
   color: var(--text-primary);
-  border-color: var(--border-color);
-  box-shadow: var(--shadow-xs);
+  border-color: rgba(255, 255, 255, 0.88);
+  box-shadow:
+    var(--edge),
+    var(--bevel-light),
+    0 4px 10px -4px rgba(15, 23, 42, 0.14);
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background: #FFFFFF;
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-sm);
+  color: var(--secondary);
+  box-shadow:
+    var(--edge),
+    var(--bevel-light),
+    0 12px 22px -6px rgba(15, 23, 42, 0.18);
+}
+
+.btn-secondary:active:not(:disabled) {
+  box-shadow: var(--edge), inset 0 2px 4px rgba(15, 23, 42, 0.08);
 }
 
 .btn-danger {
-  background: linear-gradient(135deg, #DC2626, #EF4444);
+  background: linear-gradient(180deg, #EF4444 0%, #DC2626 100%);
   color: #FFFFFF;
-  box-shadow: 0 10px 24px -6px rgba(239, 68, 68, 0.42);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: var(--bevel-dark), 0 10px 22px -6px rgba(239, 68, 68, 0.45);
 }
 
 .btn-danger-outline {
-  background: #FEF2F2;
+  background: linear-gradient(180deg, #FFF5F5 0%, #FEE2E2 100%);
   color: #B91C1C;
-  border-color: #FECACA;
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 0 1px rgba(220, 38, 38, 0.14), var(--bevel-light), 0 6px 14px -6px rgba(220, 38, 38, 0.24);
 }
 
-.btn-danger-outline:hover:not(:disabled) {
-  background: #FEE2E2;
+/* ---------- Premium 3D Floating Account / Profile Icon Button ---------- */
+.account-icon-btn {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #1E1B4B 0%, #4F46E5 55%, #7C3AED 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -3px 0 rgba(15, 23, 42, 0.3),
+    0 10px 22px -4px rgba(79, 70, 229, 0.5),
+    0 4px 10px -2px rgba(124, 58, 237, 0.35);
+  transition: transform 0.2s var(--ease-luxury), box-shadow 0.22s var(--ease-luxury);
 }
 
-/* Floating Luxury "+ Add New Reading" CTA */
+.account-icon-btn svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+.account-icon-btn:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -3px 0 rgba(15, 23, 42, 0.3),
+    0 16px 30px -4px rgba(79, 70, 229, 0.58),
+    0 6px 14px -2px rgba(124, 58, 237, 0.42);
+}
+
+.account-icon-btn:active {
+  transform: translateY(2px) scale(0.96);
+  box-shadow:
+    inset 0 2px 4px rgba(15, 23, 42, 0.3),
+    0 2px 6px rgba(79, 70, 229, 0.35);
+}
+
+.account-icon-btn:focus-visible {
+  outline: 3px solid rgba(124, 58, 237, 0.45);
+  outline-offset: 3px;
+}
+
+.account-icon-btn-lg {
+  width: 68px;
+  height: 68px;
+  border-radius: 22px;
+}
+
+.account-icon-btn-lg svg {
+  width: 30px;
+  height: 30px;
+}
+
+/* ---------- Floating "+ Add New Reading" (Desktop) ---------- */
 .floating-cta-wrap {
   position: fixed;
   left: 50%;
-  bottom: 22px;
+  bottom: 24px;
   transform: translateX(-50%);
   z-index: 50;
   width: calc(100% - 32px);
-  max-width: 360px;
+  max-width: 350px;
   pointer-events: none;
+  transition: opacity 0.3s var(--ease-luxury), transform 0.3s var(--ease-luxury);
 }
 
 .floating-cta {
   pointer-events: auto;
   width: 100%;
-  min-height: 62px;
-  padding: 16px 28px;
+  min-height: 60px;
+  padding: 15px 26px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #0F172A 0%, #312E81 52%, #4F46E5 100%);
+  background: linear-gradient(135deg, #1E1B4B 0%, #4F46E5 55%, #7C3AED 100%);
   color: #FFFFFF;
   font-family: var(--font-display);
-  font-size: 1.16rem;
+  font-size: 1.1rem;
   font-weight: 800;
-  letter-spacing: -0.01em;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.25);
   box-shadow:
-    0 20px 44px -8px rgba(15, 23, 42, 0.48),
-    0 8px 22px -6px rgba(79, 70, 229, 0.36),
-    inset 0 1px 0 rgba(255, 255, 255, 0.25);
-  transition: transform 0.25s var(--ease-luxury), box-shadow 0.25s var(--ease-luxury);
+    var(--bevel-dark),
+    0 18px 36px -8px rgba(79, 70, 229, 0.56),
+    0 8px 20px -6px rgba(124, 58, 237, 0.4);
+  transition: transform 0.22s var(--ease-luxury), box-shadow 0.22s var(--ease-luxury);
 }
 
 .floating-cta:hover {
-  transform: translateY(-4px) scale(1.015);
+  transform: translateY(-4px);
   box-shadow:
-    0 26px 52px -8px rgba(15, 23, 42, 0.56),
-    0 12px 28px -6px rgba(79, 70, 229, 0.44),
-    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    var(--bevel-dark),
+    0 24px 44px -8px rgba(79, 70, 229, 0.62),
+    0 12px 26px -6px rgba(124, 58, 237, 0.46);
 }
 
 .floating-cta:active {
-  transform: translateY(-1px) scale(0.99);
+  transform: translateY(2px);
 }
 
-/* Home page: floating button appears only after the hero Add button scrolls away */
-.floating-cta-wrap {
-  transition: opacity 0.3s var(--ease-luxury), transform 0.3s var(--ease-luxury);
+.floating-cta-plus {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  line-height: 1;
 }
 
 .floating-cta-wrap.auto-hide {
@@ -293,64 +417,31 @@ textarea {
   pointer-events: auto;
 }
 
-/* Mobile uses the bottom tab bar's Add button instead (no overlap with content) */
-@media (max-width: 719px) {
-  .floating-cta-wrap {
-    display: none !important;
-  }
-
-  .app-main {
-    gap: 22px;
-  }
-
-  .card,
-  .glass-panel {
-    padding: 20px;
-    border-radius: 24px;
-  }
-
-  .section-heading {
-    font-size: 1.25rem;
-  }
-}
-
-.floating-cta-plus {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.22);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.25rem;
-  line-height: 1;
-}
-
+/* ---------- Utilities ---------- */
 .hidden {
   display: none !important;
 }
 
-/* Status Messages */
 .status-message {
   margin: 10px 0 0;
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   font-weight: 600;
   min-height: 1.35rem;
 }
 
-.status-message.success {
-  color: #15803D;
+.status-message.success { color: #15803D; }
+.status-message.error { color: #B91C1C; }
+.status-message.info { color: var(--text-secondary); }
+
+.back-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
-.status-message.error {
-  color: #B91C1C;
-}
-
-.status-message.info {
-  color: var(--text-secondary);
-}
-
-/* Modern Pill Status Badges */
+/* ---------- 3D Pill Status Badges ---------- */
 .badge {
   display: inline-flex;
   align-items: center;
@@ -358,9 +449,10 @@ textarea {
   padding: 6px 14px;
   border-radius: 999px;
   font-family: var(--font-display);
-  font-size: 0.9rem;
+  font-size: 0.86rem;
   font-weight: 700;
   white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 2px 6px -2px rgba(15, 23, 42, 0.08);
 }
 
 .badge::before {
@@ -371,41 +463,26 @@ textarea {
   background-color: currentColor;
 }
 
-.badge-normal {
-  background-color: rgba(34, 197, 94, 0.14);
-  color: #15803D;
-}
+.badge-normal { background: linear-gradient(180deg, #ECFDF3, #DCFCE7); color: #15803D; }
+.badge-elevated { background: linear-gradient(180deg, #EFF6FF, #DBEAFE); color: #1D4ED8; }
+.badge-high { background: linear-gradient(180deg, #FFFBEB, #FEF3C7); color: #B45309; }
+.badge-critical { background: linear-gradient(180deg, #FEF2F2, #FEE2E2); color: #B91C1C; }
 
-.badge-elevated {
-  background-color: rgba(37, 99, 235, 0.13);
-  color: #1D4ED8;
-}
-
-.badge-high {
-  background-color: rgba(245, 158, 11, 0.16);
-  color: #B45309;
-}
-
-.badge-critical {
-  background-color: rgba(239, 68, 68, 0.15);
-  color: #B91C1C;
-}
-
-/* Luminous Badges for Dark / Gradient Hero */
 .hero-badge {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 18px;
+  padding: 8px 16px;
   border-radius: 999px;
   font-family: var(--font-display);
-  font-size: 1rem;
+  font-size: 0.96rem;
   font-weight: 700;
-  background: rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.08));
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 8px 18px -6px rgba(0, 0, 0, 0.35);
 }
 
 .hero-badge-dot {
@@ -420,21 +497,52 @@ textarea {
 .hero-badge-dot.high { background-color: #FBBF24; color: #FBBF24; }
 .hero-badge-dot.critical { background-color: #F87171; color: #F87171; }
 
-.back-nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
+/* ---------- Responsive (320px to 1100px+) ---------- */
+@media (max-width: 767.98px) {
+  .floating-cta-wrap {
+    display: none !important;
+  }
 
-@media (min-width: 720px) {
-  .app-container {
-    padding: 20px 28px 128px;
+  .app-main {
+    gap: 20px;
   }
 
   .card,
   .glass-panel {
-    padding: 32px;
+    padding: 18px;
+    border-radius: 22px;
+  }
+
+  .section-heading {
+    font-size: 1.2rem;
+  }
+}
+
+@media (min-width: 768px) {
+  html,
+  body {
+    font-size: 18px;
+  }
+
+  .app-container {
+    padding: 22px 32px 120px;
+  }
+
+  .app-main {
+    gap: 30px;
+  }
+
+  .card,
+  .glass-panel {
+    padding: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

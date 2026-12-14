@@ -1,18 +1,29 @@
-/* Luxury Horizontal Fintech Glass Analytics Panel */
+/* =========================================================
+   3D Floating Health Overview & 4-Column Metric Blocks
+   ========================================================= */
 .analytics-glass-shell {
   position: relative;
   border-radius: var(--radius-lg);
   padding: 1.5px;
-  background: linear-gradient(135deg, rgba(79, 70, 229, 0.24), rgba(244, 63, 94, 0.18), rgba(255, 255, 255, 0.85));
-  box-shadow: var(--shadow-md);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(79, 70, 229, 0.25), rgba(124, 58, 237, 0.22));
+  box-shadow: var(--edge), var(--layer-2);
+  transition: transform 0.35s var(--ease-luxury), box-shadow 0.35s var(--ease-luxury);
+}
+
+@media (hover: hover) and (min-width: 768px) {
+  .analytics-glass-shell:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--edge), var(--layer-3);
+  }
 }
 
 .analytics-glass-inner {
-  background: rgba(255, 255, 255, 0.86);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(246, 248, 255, 0.88) 100%);
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
   border-radius: calc(var(--radius-lg) - 1.5px);
-  padding: 22px 24px 24px;
+  padding: 20px 18px 20px;
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.95);
 }
 
 .analytics-header {
@@ -21,49 +32,53 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 18px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 16px;
 }
 
 .analytics-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.05rem;
+  font-size: 1.1rem;
   font-weight: 800;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   color: var(--text-primary);
 }
 
 .analytics-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
 }
 
 .analytics-metric {
-  padding: 14px 12px;
+  padding: 16px 14px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F7F9FE 100%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    var(--edge),
+    inset 1px 1px 0 #FFFFFF,
+    inset 0 -2px 0 rgba(15, 23, 42, 0.05),
+    var(--layer-1);
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
+  transition: transform 0.25s var(--ease-luxury), box-shadow 0.25s var(--ease-luxury);
 }
 
-/* Clean hairline dividers (no separate boring boxes) */
-.analytics-metric:nth-child(odd) {
-  border-right: 1px solid var(--border-color);
-  padding-left: 4px;
-}
-
-.analytics-metric:nth-child(even) {
-  padding-left: 18px;
-}
-
-.analytics-metric:nth-child(1),
-.analytics-metric:nth-child(2) {
-  border-bottom: 1px solid var(--border-color);
+@media (hover: hover) and (min-width: 768px) {
+  .analytics-metric:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      var(--edge),
+      inset 1px 1px 0 #FFFFFF,
+      inset 0 -2px 0 rgba(15, 23, 42, 0.05),
+      var(--layer-2);
+  }
 }
 
 .analytics-label {
-  font-size: 0.84rem;
+  font-size: 0.78rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -73,7 +88,7 @@
 .analytics-value {
   font-family: var(--font-display);
   font-variant-numeric: tabular-nums;
-  font-size: 1.75rem;
+  font-size: 1.65rem;
   font-weight: 800;
   letter-spacing: -0.03em;
   color: var(--text-primary);
@@ -81,32 +96,22 @@
 }
 
 .analytics-meta {
-  font-size: 0.9rem;
+  font-size: 0.86rem;
   font-weight: 500;
   color: var(--text-secondary);
 }
 
-@media (min-width: 720px) {
+@media (min-width: 768px) {
   .analytics-glass-inner {
-    padding: 24px 28px 26px;
+    padding: 26px 28px 28px;
   }
 
   .analytics-grid {
     grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
   }
 
   .analytics-metric {
-    padding: 6px 20px;
-    border-bottom: none !important;
-    border-right: 1px solid var(--border-color);
-  }
-
-  .analytics-metric:first-child {
-    padding-left: 0;
-  }
-
-  .analytics-metric:last-child {
-    border-right: none;
-    padding-right: 0;
+    padding: 20px 18px;
   }
 }

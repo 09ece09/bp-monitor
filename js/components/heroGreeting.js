@@ -103,16 +103,16 @@ export function renderHeroGreeting(container, { isSignedIn, latestRecord }) {
         ${showcaseHtml}
       </div>
 
-      <div class="hero-cta-row">
-        ${
-          isSignedIn
-            ? `<a href="./add-reading.html" id="hero-add-btn" class="btn hero-white-btn hero-cta-btn">
+      ${
+        isSignedIn
+          ? `<div class="hero-cta-row">
+              <a href="./add-reading.html" id="hero-add-btn" class="btn hero-white-btn hero-cta-btn">
                 <span class="hero-cta-plus" aria-hidden="true">+</span>
                 Add New Reading
-              </a>`
-            : `<a href="./login.html" class="btn hero-white-btn hero-cta-btn">Sign in with Google</a>`
-        }
-      </div>
+              </a>
+            </div>`
+          : ''
+      }
     </div>
   `;
 }
