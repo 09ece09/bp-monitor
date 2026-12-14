@@ -15,12 +15,12 @@
   height: 74px;
   margin: 0 auto 20px;
   border-radius: 22px;
-  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 55%, var(--accent) 100%);
+  background: linear-gradient(135deg, #E11D48 0%, #F43F5E 60%, #FB7185 100%);
   color: #FFFFFF;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: var(--shadow-glow);
+  box-shadow: 0 16px 32px -8px rgba(225, 29, 72, 0.42);
 }
 
 .auth-card h2 {

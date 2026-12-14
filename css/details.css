@@ -2,11 +2,11 @@
 .details-hero {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(140deg, #0B5C56 0%, #0F766E 40%, #14B8A6 78%, #06B6D4 100%);
+  background: linear-gradient(145deg, #0B1120 0%, #172038 50%, #222B4C 100%);
   color: #FFFFFF;
   border-radius: var(--radius-xl);
   padding: 28px 24px;
-  box-shadow: 0 24px 52px -16px rgba(15, 118, 110, 0.42);
+  box-shadow: 0 24px 52px -16px rgba(15, 23, 42, 0.42);
 }
 
 .details-hero-top {

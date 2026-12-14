@@ -1,4 +1,4 @@
-/* Immersive Apple Health + Fintech Hero Section */
+/* Immersive Apple Health + Oura-Inspired Midnight Hero Section */
 .hero-stage {
   position: relative;
   overflow: hidden;
@@ -9,38 +9,38 @@
   gap: 28px;
   padding: 30px 22px 28px;
   border-radius: var(--radius-xl);
-  background: linear-gradient(140deg, #0B5C56 0%, #0F766E 36%, #14B8A6 74%, #06B6D4 100%);
+  background: linear-gradient(145deg, #0B1120 0%, #172038 48%, #222B4C 100%);
   color: #FFFFFF;
   box-shadow:
-    0 28px 64px -16px rgba(15, 118, 110, 0.45),
-    0 12px 28px -10px rgba(6, 182, 212, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    0 28px 64px -16px rgba(15, 23, 42, 0.45),
+    0 12px 28px -10px rgba(49, 46, 129, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
-/* Soft Floating Ambient Orbs */
+/* Soft Floating Ambient Orbs (Warm Cardiac Rose + Soft Indigo) */
 .hero-orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(64px);
+  filter: blur(76px);
   pointer-events: none;
-  opacity: 0.55;
+  opacity: 0.48;
   animation: orbFloat 12s ease-in-out infinite alternate;
 }
 
 .hero-orb-1 {
-  width: 280px;
-  height: 280px;
-  top: -90px;
+  width: 300px;
+  height: 300px;
+  top: -110px;
   right: -70px;
-  background: #67E8F9;
+  background: #F43F5E;
 }
 
 .hero-orb-2 {
-  width: 240px;
-  height: 240px;
-  bottom: -90px;
+  width: 280px;
+  height: 280px;
+  bottom: -110px;
   left: -60px;
-  background: #34D399;
+  background: #6366F1;
   animation-delay: -5s;
 }
 
@@ -185,10 +185,11 @@
 }
 
 .hero-pulse-icon {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(244, 63, 94, 0.24);
+  color: #FDA4AF;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -250,7 +251,7 @@
 }
 
 .view-all-link:hover {
-  background-color: rgba(20, 184, 166, 0.12);
+  background-color: rgba(79, 70, 229, 0.1);
 }
 
 @media (min-width: 720px) {

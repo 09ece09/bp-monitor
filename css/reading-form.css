@@ -76,7 +76,7 @@
 .form-field textarea:focus {
   outline: none;
   border-color: var(--secondary);
-  box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.16);
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.14);
 }
 
 .live-preview-bar {
@@ -86,7 +86,7 @@
   flex-wrap: wrap;
   gap: 12px;
   padding: 16px 20px;
-  background: linear-gradient(135deg, rgba(15, 118, 110, 0.05), rgba(6, 182, 212, 0.06));
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.05), rgba(244, 63, 94, 0.05));
   border-radius: 16px;
   border: 1px solid var(--border-strong);
 }

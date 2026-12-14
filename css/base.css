@@ -2,25 +2,28 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
 
 :root {
-  --primary: #0F766E;
-  --primary-dark: #115E59;
-  --secondary: #14B8A6;
-  --accent: #06B6D4;
-  --success: #22C55E;
+  /* Aesthetic Cardiac & Modern Health Palette (Apple Health + Oura + Withings inspired) */
+  --primary: #3730A3;
+  --primary-dark: #1E1B4B;
+  --secondary: #4F46E5;
+  --accent: #6366F1;
+  --heart-rose: #E11D48;
+  --heart-rose-soft: #FB7185;
+  --success: #16A34A;
   --elevated: #2563EB;
-  --warning: #F59E0B;
-  --danger: #EF4444;
+  --warning: #D97706;
+  --danger: #DC2626;
 
-  --bg-page: #F8FAFC;
+  --bg-page: #F6F7FB;
   --bg-surface: #FFFFFF;
-  --bg-glass: rgba(255, 255, 255, 0.78);
-  --bg-subtle: #F1F5F9;
+  --bg-glass: rgba(255, 255, 255, 0.84);
+  --bg-subtle: #F1F3F9;
 
   --text-primary: #0F172A;
   --text-secondary: #334155;
   --text-muted: #64748B;
-  --border-color: rgba(148, 163, 184, 0.24);
-  --border-strong: rgba(15, 118, 110, 0.22);
+  --border-color: rgba(148, 163, 184, 0.22);
+  --border-strong: rgba(79, 70, 229, 0.26);
 
   --radius-sm: 14px;
   --radius-md: 22px;
@@ -30,7 +33,7 @@
   --shadow-xs: 0 2px 8px rgba(15, 23, 42, 0.04);
   --shadow-sm: 0 8px 24px rgba(15, 23, 42, 0.06);
   --shadow-md: 0 18px 44px rgba(15, 23, 42, 0.09);
-  --shadow-glow: 0 18px 40px -8px rgba(15, 118, 110, 0.42), 0 8px 20px -6px rgba(6, 182, 212, 0.32);
+  --shadow-glow: 0 16px 36px -8px rgba(55, 48, 163, 0.38), 0 8px 18px -6px rgba(99, 102, 241, 0.28);
 
   --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
   --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -54,8 +57,8 @@ body {
   color: var(--text-primary);
   background-color: var(--bg-page);
   background-image:
-    radial-gradient(circle at 12% 0%, rgba(20, 184, 166, 0.11), transparent 42%),
-    radial-gradient(circle at 88% 4%, rgba(6, 182, 212, 0.1), transparent 38%);
+    radial-gradient(circle at 12% 0%, rgba(99, 102, 241, 0.08), transparent 44%),
+    radial-gradient(circle at 88% 4%, rgba(244, 63, 94, 0.07), transparent 40%);
   background-attachment: fixed;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
@@ -153,7 +156,7 @@ a {
 }
 
 .btn:focus-visible {
-  outline: 3px solid rgba(6, 182, 212, 0.45);
+  outline: 3px solid rgba(79, 70, 229, 0.4);
   outline-offset: 3px;
 }
 
@@ -170,13 +173,13 @@ a {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 55%, var(--accent) 100%);
+  background: linear-gradient(135deg, #1E293B 0%, #3730A3 55%, #4F46E5 100%);
   color: #FFFFFF;
   box-shadow: var(--shadow-glow);
 }
 
 .btn-primary:hover:not(:disabled) {
-  box-shadow: 0 22px 46px -8px rgba(15, 118, 110, 0.5), 0 10px 24px -6px rgba(6, 182, 212, 0.4);
+  box-shadow: 0 20px 42px -8px rgba(55, 48, 163, 0.48), 0 10px 22px -6px rgba(79, 70, 229, 0.35);
 }
 
 .btn-secondary {
@@ -226,7 +229,7 @@ a {
   min-height: 62px;
   padding: 16px 28px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #0F766E 0%, #14B8A6 52%, #06B6D4 100%);
+  background: linear-gradient(135deg, #0F172A 0%, #312E81 52%, #4F46E5 100%);
   color: #FFFFFF;
   font-family: var(--font-display);
   font-size: 1.16rem;
@@ -236,20 +239,20 @@ a {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
   box-shadow:
-    0 20px 44px -8px rgba(15, 118, 110, 0.55),
-    0 8px 22px -6px rgba(6, 182, 212, 0.42),
-    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    0 20px 44px -8px rgba(15, 23, 42, 0.48),
+    0 8px 22px -6px rgba(79, 70, 229, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
   transition: transform 0.25s var(--ease-luxury), box-shadow 0.25s var(--ease-luxury);
 }
 
 .floating-cta:hover {
   transform: translateY(-4px) scale(1.015);
   box-shadow:
-    0 26px 52px -8px rgba(15, 118, 110, 0.62),
-    0 12px 28px -6px rgba(6, 182, 212, 0.48),
-    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    0 26px 52px -8px rgba(15, 23, 42, 0.56),
+    0 12px 28px -6px rgba(79, 70, 229, 0.44),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 .floating-cta:active {

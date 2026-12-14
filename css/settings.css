@@ -11,7 +11,7 @@
   height: 64px;
   border-radius: 50%;
   padding: 3px;
-  background: linear-gradient(135deg, var(--primary), var(--accent));
+  background: linear-gradient(135deg, #3730A3, #E11D48);
   flex-shrink: 0;
 }
 
