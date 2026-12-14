@@ -76,9 +76,27 @@ function handleSignOut() {
   renderPage();
 }
 
+function setupFloatingCta() {
+  const wrap = document.getElementById('floating-cta-wrap');
+  if (!wrap) return;
+
+  if (!('IntersectionObserver' in window)) {
+    wrap.classList.add('is-visible');
+    return;
+  }
+
+  // Show the floating button only after the hero (with its own Add button) scrolls out of view
+  const observer = new IntersectionObserver(
+    ([entry]) => wrap.classList.toggle('is-visible', !entry.isIntersecting),
+    { threshold: 0 }
+  );
+  observer.observe(elements.heroSection);
+}
+
 async function bootstrap() {
   startAutoRefresh();
   renderPage();
+  setupFloatingCta();
   await initAuth({});
   if (isSignedIn()) {
     await syncFromDrive();

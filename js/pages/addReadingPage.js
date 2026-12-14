@@ -41,7 +41,7 @@ function renderHeaderOnly() {
   const nextQuery = isEditMode ? `add-reading.html?edit=${editIndex}` : 'add-reading.html';
 
   renderHeader(elements.header, {
-    activePage: '',
+    activePage: 'add',
     isSignedIn: signedIn,
     loginHref: `./login.html?next=${encodeURIComponent(nextQuery)}`,
     onSignOut: () => {

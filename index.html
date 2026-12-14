@@ -2,11 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F6F7FB" />
   <title>BP Monitor — Your Blood Pressure Health</title>
 
   <link rel="stylesheet" href="./css/base.css" />
   <link rel="stylesheet" href="./css/header.css" />
+  <link rel="stylesheet" href="./css/bottom-nav.css" />
   <link rel="stylesheet" href="./css/home.css" />
   <link rel="stylesheet" href="./css/summary.css" />
   <link rel="stylesheet" href="./css/timeline.css" />
@@ -41,7 +43,7 @@
   </div>
 
   <!-- Floating Luxury "+ Add New Reading" Button -->
-  <div class="floating-cta-wrap">
+  <div class="floating-cta-wrap auto-hide" id="floating-cta-wrap">
     <a href="./add-reading.html" class="floating-cta" id="add-reading-btn">
       <span class="floating-cta-plus" aria-hidden="true">+</span>
       <span>Add New Reading</span>

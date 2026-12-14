@@ -12,6 +12,32 @@ const PULSE_SVG = `
   </svg>
 `;
 
+/**
+ * Clean placeholder ("-- / --") shown when signed out or when no readings exist yet.
+ * No description text — just the familiar BP layout.
+ */
+function renderPlaceholderShowcase(eyebrow) {
+  return `
+    <div class="hero-showcase-eyebrow">${escapeHtml(eyebrow)}</div>
+    <div class="hero-bp-stack hero-bp-placeholder" aria-hidden="true">
+      <div class="hero-bp-numbers">
+        <span class="hero-sys">--</span>
+        <div class="hero-slash-row">
+          <span class="hero-slash">/</span>
+          <span class="hero-dia">--</span>
+          <span class="hero-unit">mmHg</span>
+        </div>
+      </div>
+      <div class="hero-vitals-side">
+        <div class="hero-pulse-pill">
+          <span class="hero-pulse-icon">${PULSE_SVG}</span>
+          <span>Pulse -- bpm</span>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
 export function renderHeroGreeting(container, { isSignedIn, latestRecord }) {
   const profile = isSignedIn ? getUserProfile() : null;
   const firstName = profile?.firstName ? `, ${profile.firstName}` : '';
@@ -26,26 +52,9 @@ export function renderHeroGreeting(container, { isSignedIn, latestRecord }) {
   let showcaseHtml = '';
 
   if (!isSignedIn) {
-    showcaseHtml = `
-      <div class="hero-empty-state">
-        <div class="hero-showcase-eyebrow">Latest Blood Pressure</div>
-        <h3 class="hero-empty-title">Your private blood pressure log, synced to Google Drive.</h3>
-        <p class="hero-empty-desc">
-          Sign in with your Google Account to view your latest reading and track your health effortlessly.
-        </p>
-        <a href="./login.html" class="btn btn-lg hero-white-btn">Sign in with Google</a>
-      </div>
-    `;
+    showcaseHtml = renderPlaceholderShowcase('Latest Blood Pressure');
   } else if (!latestRecord) {
-    showcaseHtml = `
-      <div class="hero-empty-state">
-        <div class="hero-showcase-eyebrow">Latest Blood Pressure</div>
-        <h3 class="hero-empty-title">Ready for your first reading</h3>
-        <p class="hero-empty-desc">
-          Tap the <strong>+ Add New Reading</strong> button below to record your blood pressure and pulse.
-        </p>
-      </div>
-    `;
+    showcaseHtml = renderPlaceholderShowcase('No readings yet');
   } else {
     const status = classifyBloodPressure(latestRecord.sys, latestRecord.dia);
     const { displayDate, displayTime } = parseRecordDateTime(latestRecord);
@@ -92,6 +101,17 @@ export function renderHeroGreeting(container, { isSignedIn, latestRecord }) {
 
       <div class="hero-showcase">
         ${showcaseHtml}
+      </div>
+
+      <div class="hero-cta-row">
+        ${
+          isSignedIn
+            ? `<a href="./add-reading.html" id="hero-add-btn" class="btn hero-white-btn hero-cta-btn">
+                <span class="hero-cta-plus" aria-hidden="true">+</span>
+                Add New Reading
+              </a>`
+            : `<a href="./login.html" class="btn hero-white-btn hero-cta-btn">Sign in with Google</a>`
+        }
       </div>
     </div>
   `;

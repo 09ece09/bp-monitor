@@ -1,5 +1,6 @@
 import { getUserProfile } from '../auth.js';
 import { escapeHtml } from '../recordUtils.js';
+import { renderBottomNav } from './bottomNav.js';
 
 /**
  * Sticky modern glass navbar with gradient emblem, Home/History/Settings nav,
@@ -38,7 +39,7 @@ export function renderHeader(
         <a href="./settings.html" class="user-avatar-link" title="${escapeHtml(profile?.name || 'Account & Settings')}" aria-label="Account & Settings">
           ${avatarHtml}
         </a>
-        <button id="signout-btn" type="button" class="btn btn-secondary header-auth-btn">Sign out</button>
+        <button id="signout-btn" type="button" class="btn btn-secondary header-auth-btn header-signout">Sign out</button>
       </div>
     `
     : hideLoginButton
@@ -69,4 +70,6 @@ export function renderHeader(
   if (isSignedIn) {
     container.querySelector('#signout-btn')?.addEventListener('click', () => onSignOut?.());
   }
+
+  renderBottomNav(activePage);
 }

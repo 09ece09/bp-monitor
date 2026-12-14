@@ -59,8 +59,10 @@ body {
   background-image:
     radial-gradient(circle at 12% 0%, rgba(99, 102, 241, 0.08), transparent 44%),
     radial-gradient(circle at 88% 4%, rgba(244, 63, 94, 0.07), transparent 40%);
-  background-attachment: fixed;
+  background-attachment: scroll;
   line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -69,11 +71,20 @@ a {
   text-decoration: none;
 }
 
+/* Android Chrome & iOS: remove grey tap flash and 300ms double-tap delay */
+a,
+button,
+input,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
 .app-container {
   width: 100%;
   max-width: 960px;
   margin: 0 auto;
-  padding: 14px 16px 120px;
+  padding: 10px 14px calc(116px + env(safe-area-inset-bottom));
 }
 
 .app-main {
@@ -257,6 +268,50 @@ a {
 
 .floating-cta:active {
   transform: translateY(-1px) scale(0.99);
+}
+
+/* Home page: floating button appears only after the hero Add button scrolls away */
+.floating-cta-wrap {
+  transition: opacity 0.3s var(--ease-luxury), transform 0.3s var(--ease-luxury);
+}
+
+.floating-cta-wrap.auto-hide {
+  opacity: 0;
+  transform: translate(-50%, 18px);
+}
+
+.floating-cta-wrap.auto-hide .floating-cta {
+  pointer-events: none;
+}
+
+.floating-cta-wrap.auto-hide.is-visible {
+  opacity: 1;
+  transform: translateX(-50%);
+}
+
+.floating-cta-wrap.auto-hide.is-visible .floating-cta {
+  pointer-events: auto;
+}
+
+/* Mobile uses the bottom tab bar's Add button instead (no overlap with content) */
+@media (max-width: 719px) {
+  .floating-cta-wrap {
+    display: none !important;
+  }
+
+  .app-main {
+    gap: 22px;
+  }
+
+  .card,
+  .glass-panel {
+    padding: 20px;
+    border-radius: 24px;
+  }
+
+  .section-heading {
+    font-size: 1.25rem;
+  }
 }
 
 .floating-cta-plus {
