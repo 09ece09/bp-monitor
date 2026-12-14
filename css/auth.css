@@ -1,31 +1,37 @@
-/* Auth / Login view styling */
+/* Login page card styling */
 .auth-card {
   text-align: center;
-  padding: 36px 24px;
+  padding: 40px 26px;
   box-shadow: var(--shadow-md);
 }
 
 .auth-card h2 {
-  margin: 0 0 10px;
-  font-size: 1.35rem;
+  margin: 0 0 12px;
+  font-size: 1.55rem;
 }
 
 .auth-description {
-  margin: 0 auto 24px;
-  max-width: 480px;
+  margin: 0 auto 26px;
+  max-width: 520px;
   color: var(--text-secondary);
-  font-size: 0.95rem;
+  font-size: 1.08rem;
 }
 
 .auth-privacy-note {
-  margin: 18px auto 0;
-  max-width: 460px;
-  font-size: 0.82rem;
+  margin: 22px auto 0;
+  max-width: 500px;
+  font-size: 0.95rem;
   color: var(--text-muted);
 }
 
+.auth-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
 .btn-google {
-  padding: 12px 22px;
-  font-size: 1rem;
+  min-width: 260px;
   box-shadow: var(--shadow-sm);
 }

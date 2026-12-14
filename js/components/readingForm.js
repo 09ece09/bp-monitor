@@ -1,35 +1,86 @@
 import { validateReading } from '../bpClassifier.js';
 
 /**
- * Reading form component: collects Systolic, Diastolic, Pulse, and optional Note.
+ * Senior-friendly Reading Form component.
+ * Collects Systolic, Diastolic, Pulse, and an optional Note.
  */
 export function renderReadingForm(container, { onSubmit }) {
   container.innerHTML = `
-    <h3>Add New Reading</h3>
+    <h2>Add New Blood Pressure Reading</h2>
     <form id="bp-form" class="reading-form" novalidate>
       <div class="form-grid">
         <div class="form-field">
-          <label for="sys">Systolic (mmHg)</label>
-          <input type="number" id="sys" name="sys" placeholder="e.g., 120" min="50" max="300" required />
+          <label for="sys">
+            Systolic (Top Number)
+            <span class="field-hint">mmHg</span>
+          </label>
+          <input
+            type="number"
+            inputmode="numeric"
+            id="sys"
+            name="sys"
+            placeholder="e.g., 120"
+            min="50"
+            max="300"
+            required
+          />
         </div>
         <div class="form-field">
-          <label for="dia">Diastolic (mmHg)</label>
-          <input type="number" id="dia" name="dia" placeholder="e.g., 80" min="30" max="200" required />
+          <label for="dia">
+            Diastolic (Bottom Number)
+            <span class="field-hint">mmHg</span>
+          </label>
+          <input
+            type="number"
+            inputmode="numeric"
+            id="dia"
+            name="dia"
+            placeholder="e.g., 80"
+            min="30"
+            max="200"
+            required
+          />
         </div>
         <div class="form-field">
-          <label for="pulse">Pulse (bpm)</label>
-          <input type="number" id="pulse" name="pulse" placeholder="e.g., 72" min="30" max="250" required />
+          <label for="pulse">
+            Pulse (Heart Rate)
+            <span class="field-hint">bpm</span>
+          </label>
+          <input
+            type="number"
+            inputmode="numeric"
+            id="pulse"
+            name="pulse"
+            placeholder="e.g., 72"
+            min="30"
+            max="250"
+            required
+          />
         </div>
       </div>
 
       <div class="form-field">
         <label for="note">Note (optional)</label>
-        <input type="text" id="note" name="note" placeholder="e.g., Morning before coffee, left arm" maxlength="120" />
+        <input
+          type="text"
+          id="note"
+          name="note"
+          placeholder="e.g., Morning before tea, after lunch"
+          maxlength="120"
+        />
       </div>
 
       <div class="form-actions">
-        <button id="save-btn" type="submit" class="btn btn-primary">Save to Google Drive</button>
-        <p id="form-status" class="status-message info" role="status"></p>
+        <button id="save-btn" type="submit" class="btn btn-primary btn-lg">
+          Save to Google Drive
+        </button>
+        <a href="./index.html" class="btn btn-secondary btn-lg">Cancel</a>
+      </div>
+
+      <p id="form-status" class="status-message info" role="status"></p>
+
+      <div id="after-save-actions" class="after-save-actions hidden">
+        <a href="./index.html" class="btn btn-primary">View All Readings (Home)</a>
       </div>
     </form>
   `;
@@ -58,11 +109,14 @@ export function renderReadingForm(container, { onSubmit }) {
     saveBtn.disabled = true;
 
     try {
-      await onSubmit?.({
+      const saved = await onSubmit?.({
         ...validation.values,
         note: noteInput.value.trim(),
       });
-      form.reset();
+      if (saved) {
+        form.reset();
+        container.querySelector('#after-save-actions')?.classList.remove('hidden');
+      }
     } finally {
       saveBtn.disabled = false;
     }

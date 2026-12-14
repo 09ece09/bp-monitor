@@ -3,14 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BP Monitor — Google Drive Sync</title>
+  <title>Blood Pressure Monitor — Home</title>
 
-  <!-- Modular Stylesheets (one file per element/section) -->
+  <!-- Modular Stylesheets -->
   <link rel="stylesheet" href="./css/base.css" />
   <link rel="stylesheet" href="./css/header.css" />
-  <link rel="stylesheet" href="./css/auth.css" />
+  <link rel="stylesheet" href="./css/home.css" />
   <link rel="stylesheet" href="./css/summary.css" />
-  <link rel="stylesheet" href="./css/reading-form.css" />
   <link rel="stylesheet" href="./css/history-table.css" />
 
   <!-- Google Identity Services -->
@@ -18,29 +17,30 @@
 </head>
 <body>
   <div class="app-container">
-    <!-- Header Element -->
+    <!-- Header with Right-Corner Login / Sign Out -->
     <header id="app-header" class="app-header"></header>
 
-    <!-- Main Content -->
     <main class="app-main">
-      <!-- Login / Auth Page Section -->
-      <section id="auth-section" class="auth-section"></section>
+      <!-- Primary Action Bar: Open Dedicated Add Reading Page -->
+      <section class="card home-action-bar">
+        <div class="home-action-text">
+          <h2>Track Your Blood Pressure</h2>
+          <p>Keep a simple daily log saved privately in your Google Drive.</p>
+        </div>
+        <a href="./add-reading.html" class="btn btn-primary btn-lg" id="add-reading-link">
+          + Add New Reading
+        </a>
+      </section>
 
-      <!-- Authenticated App Section (hidden until signed in) -->
-      <div id="app-section" class="app-section hidden">
-        <!-- Summary Stats Element -->
-        <section id="summary-section" class="summary-section"></section>
+      <!-- Summary Cards -->
+      <section id="summary-section" class="summary-section"></section>
 
-        <!-- Add Reading Form Element -->
-        <section id="reading-form-section" class="card reading-form-section"></section>
-
-        <!-- History Table Element -->
-        <section id="history-section" class="card history-section"></section>
-      </div>
+      <!-- History Table -->
+      <section id="history-section" class="card history-section"></section>
     </main>
   </div>
 
-  <!-- Modular Application Entry Point -->
-  <script type="module" src="./js/app.js"></script>
+  <!-- Home Page Controller -->
+  <script type="module" src="./js/pages/homePage.js"></script>
 </body>
 </html>

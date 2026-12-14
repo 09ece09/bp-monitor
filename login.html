@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — Blood Pressure Monitor</title>
+
+  <!-- Modular Stylesheets -->
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/header.css" />
+  <link rel="stylesheet" href="./css/auth.css" />
+
+  <!-- Google Identity Services -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header id="app-header" class="app-header"></header>
+
+    <main class="app-main">
+      <!-- Dedicated Login Section -->
+      <section id="login-section"></section>
+    </main>
+  </div>
+
+  <!-- Login Page Controller -->
+  <script type="module" src="./js/pages/loginPage.js"></script>
+</body>
+</html>

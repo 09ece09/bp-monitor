@@ -1,14 +1,54 @@
 import { CONFIG, isClientIdConfigured } from './config.js';
 
 /**
- * Handles Google Identity Services OAuth 2.0 token lifecycle,
- * including interactive sign-in, silent token refresh on 401, and sign-out.
+ * Handles Google Identity Services OAuth 2.0 token lifecycle across multiple pages.
+ * Persists the temporary access token in sessionStorage so navigating between
+ * index.html, login.html, and add-reading.html keeps the user signed in.
  */
+const TOKEN_STORAGE_KEY = 'bp_monitor_access_token';
+const EXPIRY_STORAGE_KEY = 'bp_monitor_token_expiry';
+
 let tokenClient = null;
-let accessToken = null;
+let accessToken = loadStoredToken();
 let pendingTokenPromise = null;
 let onAuthSuccessCallback = null;
 let onAuthErrorCallback = null;
+
+function loadStoredToken() {
+  try {
+    const token = sessionStorage.getItem(TOKEN_STORAGE_KEY);
+    const expiry = Number(sessionStorage.getItem(EXPIRY_STORAGE_KEY) || 0);
+    if (token && (!expiry || Date.now() < expiry)) {
+      return token;
+    }
+    sessionStorage.removeItem(TOKEN_STORAGE_KEY);
+    sessionStorage.removeItem(EXPIRY_STORAGE_KEY);
+  } catch {
+    // Ignore storage errors in restricted browsing modes
+  }
+  return null;
+}
+
+function storeToken(token, expiresInSeconds = 3500) {
+  accessToken = token;
+  try {
+    sessionStorage.setItem(TOKEN_STORAGE_KEY, token);
+    const expiryMs = Date.now() + Math.max(expiresInSeconds - 60, 60) * 1000;
+    sessionStorage.setItem(EXPIRY_STORAGE_KEY, String(expiryMs));
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+function clearStoredToken() {
+  accessToken = null;
+  try {
+    sessionStorage.removeItem(TOKEN_STORAGE_KEY);
+    sessionStorage.removeItem(EXPIRY_STORAGE_KEY);
+  } catch {
+    // Ignore storage errors
+  }
+}
 
 function waitForGoogleIdentity(timeoutMs = 10000) {
   return new Promise((resolve, reject) => {
@@ -24,18 +64,18 @@ function waitForGoogleIdentity(timeoutMs = 10000) {
         resolve();
       } else if (Date.now() - start >= timeoutMs) {
         clearInterval(timer);
-        reject(new Error('Google Identity Services failed to load. Check your internet connection.'));
+        reject(new Error('Google Sign-In could not load. Please check your internet connection.'));
       }
     }, 100);
   });
 }
 
-export async function initAuth({ onSuccess, onError }) {
-  onAuthSuccessCallback = onSuccess;
-  onAuthErrorCallback = onError;
+export async function initAuth({ onSuccess, onError } = {}) {
+  onAuthSuccessCallback = onSuccess || null;
+  onAuthErrorCallback = onError || null;
 
   if (!isClientIdConfigured()) {
-    onError?.('Google Client ID is not configured yet. Update CLIENT_ID in js/config.js.');
+    onAuthErrorCallback?.('Google Client ID is not configured yet. Update CLIENT_ID in js/config.js.');
     return false;
   }
 
@@ -46,7 +86,7 @@ export async function initAuth({ onSuccess, onError }) {
       scope: CONFIG.SCOPES,
       callback: (response) => {
         if (response.error) {
-          const message = response.error_description || response.error || 'Google authentication failed.';
+          const message = response.error_description || response.error || 'Google sign-in failed.';
           if (pendingTokenPromise) {
             pendingTokenPromise.reject(new Error(message));
             pendingTokenPromise = null;
@@ -56,7 +96,7 @@ export async function initAuth({ onSuccess, onError }) {
           return;
         }
 
-        accessToken = response.access_token;
+        storeToken(response.access_token, Number(response.expires_in) || 3500);
 
         if (pendingTokenPromise) {
           pendingTokenPromise.resolve(accessToken);
@@ -66,7 +106,7 @@ export async function initAuth({ onSuccess, onError }) {
         }
       },
       error_callback: (err) => {
-        const message = err?.message || 'Google Sign-In popup was closed or blocked.';
+        const message = err?.message || 'Google Sign-In was cancelled. Please try again.';
         if (pendingTokenPromise) {
           pendingTokenPromise.reject(new Error(message));
           pendingTokenPromise = null;
@@ -77,7 +117,7 @@ export async function initAuth({ onSuccess, onError }) {
     });
     return true;
   } catch (err) {
-    onError?.(err.message);
+    onAuthErrorCallback?.(err.message);
     return false;
   }
 }
@@ -88,10 +128,10 @@ export function signIn() {
     return;
   }
   if (!tokenClient) {
-    onAuthErrorCallback?.('Google Sign-In is still initializing. Please try again in a moment.');
+    onAuthErrorCallback?.('Google Sign-In is still loading. Please wait a second and try again.');
     return;
   }
-  tokenClient.requestAccessToken({ prompt: 'consent' });
+  tokenClient.requestAccessToken({ prompt: 'select_account' });
 }
 
 /**
@@ -99,7 +139,7 @@ export function signIn() {
  */
 export function refreshAccessToken() {
   if (!tokenClient) {
-    return Promise.reject(new Error('Auth client is not initialized.'));
+    return Promise.reject(new Error('Please sign in again to continue.'));
   }
 
   return new Promise((resolve, reject) => {
@@ -110,7 +150,7 @@ export function refreshAccessToken() {
 
 export function signOut() {
   const tokenToRevoke = accessToken;
-  accessToken = null;
+  clearStoredToken();
 
   if (tokenToRevoke && window.google?.accounts?.oauth2?.revoke) {
     window.google.accounts.oauth2.revoke(tokenToRevoke, () => {});
@@ -118,5 +158,12 @@ export function signOut() {
 }
 
 export function getAccessToken() {
+  if (!accessToken) {
+    accessToken = loadStoredToken();
+  }
   return accessToken;
+}
+
+export function isSignedIn() {
+  return Boolean(getAccessToken());
 }

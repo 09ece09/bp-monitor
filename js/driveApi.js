@@ -5,7 +5,30 @@ import { getAccessToken, refreshAccessToken } from './auth.js';
  * Google Drive REST API v3 client for storing BP records
  * inside the user's hidden appDataFolder.
  */
-let driveFileId = null;
+const FILE_ID_STORAGE_KEY = 'bp_monitor_drive_file_id';
+
+let driveFileId = loadStoredFileId();
+
+function loadStoredFileId() {
+  try {
+    return sessionStorage.getItem(FILE_ID_STORAGE_KEY) || null;
+  } catch {
+    return null;
+  }
+}
+
+function storeFileId(id) {
+  driveFileId = id;
+  try {
+    if (id) {
+      sessionStorage.setItem(FILE_ID_STORAGE_KEY, id);
+    } else {
+      sessionStorage.removeItem(FILE_ID_STORAGE_KEY);
+    }
+  } catch {
+    // Ignore storage errors
+  }
+}
 
 async function authorizedFetch(url, options = {}, allowRetry = true) {
   const token = getAccessToken();
@@ -34,7 +57,7 @@ async function authorizedFetch(url, options = {}, allowRetry = true) {
 }
 
 export function resetDriveState() {
-  driveFileId = null;
+  storeFileId(null);
 }
 
 export async function createDriveFile(initialRecords = []) {
@@ -62,7 +85,7 @@ export async function createDriveFile(initialRecords = []) {
   );
 
   const fileData = await response.json();
-  driveFileId = fileData.id;
+  storeFileId(fileData.id);
   return driveFileId;
 }
 
@@ -74,7 +97,7 @@ export async function loadRecordsFromDrive() {
   const data = await searchRes.json();
 
   if (data.files && data.files.length > 0) {
-    driveFileId = data.files[0].id;
+    storeFileId(data.files[0].id);
     const fileRes = await authorizedFetch(
       `${CONFIG.DRIVE_API_BASE}/files/${driveFileId}?alt=media`
     );

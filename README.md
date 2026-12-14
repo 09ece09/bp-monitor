@@ -10,26 +10,32 @@ Live URL (after enabling GitHub Pages): `https://09ece09.github.io/bp-monitor/`
 
 ```text
 bp-monitor/
-├── index.html                  # Main HTML shell
+├── index.html                  # Home / Dashboard page (opens directly, right-corner Login)
+├── login.html                  # Dedicated Google Sign-In page
+├── add-reading.html            # Dedicated Add New Reading page (prompts Google login if signed out)
 ├── css/
-│   ├── base.css                # Design tokens, typography, shared buttons & badges
-│   ├── header.css              # Header bar & sync status styles
-│   ├── auth.css                # Login / Google Sign-In card styles
+│   ├── base.css                # Senior-friendly large typography, high-contrast tokens & buttons
+│   ├── header.css              # Header bar with right-corner Login / Sign out button
+│   ├── home.css                # Home page action bar styles
+│   ├── auth.css                # Login page card styles
 │   ├── summary.css             # Summary stats cards grid
-│   ├── reading-form.css        # Add new reading form layout & inputs
-│   └── history-table.css       # History table, actions & empty state
+│   ├── reading-form.css        # Large, accessible Add Reading form styles
+│   └── history-table.css       # History table with inline delete confirm (no popups)
 └── js/
     ├── config.js               # Google OAuth Client ID, scope, and API constants
-    ├── auth.js                 # Google Identity Services login, 401 silent refresh, sign-out
+    ├── auth.js                 # Google Identity Services login, session persistence & 401 refresh
     ├── driveApi.js             # Google Drive v3 appDataFolder read/create/save with 401 retry
     ├── bpClassifier.js         # Reading validation & AHA BP category classification
-    ├── app.js                  # Main controller wiring state, services, and components
+    ├── pages/
+    │   ├── homePage.js         # Controller for index.html
+    │   ├── loginPage.js        # Controller for login.html
+    │   └── addReadingPage.js   # Controller for add-reading.html
     └── components/
-        ├── header.js           # Header UI & Sign-out button
-        ├── authView.js         # Login screen UI
+        ├── header.js           # Header UI with right-corner Login / Sign out
+        ├── authView.js         # Reusable Google Sign-In card
         ├── summaryCards.js     # Latest BP, Average BP, Average Pulse, Total count
-        ├── readingForm.js      # Add reading form & validation feedback
-        └── historyTable.js     # History table, delete entry & CSV export
+        ├── readingForm.js      # Senior-friendly Add Reading form
+        └── historyTable.js     # History table, inline delete & CSV export
 ```
 
 ---

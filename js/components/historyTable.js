@@ -1,7 +1,8 @@
 import { classifyBloodPressure } from '../bpClassifier.js';
 
 /**
- * History table component: displays saved readings, supports deletion and CSV export.
+ * History table component: displays saved readings, supports inline two-step
+ * deletion (no popups) and CSV export.
  */
 function escapeHtml(text) {
   const div = document.createElement('div');
@@ -31,22 +32,29 @@ function downloadCsv(records) {
   URL.revokeObjectURL(url);
 }
 
-export function renderHistoryTable(container, records, { onDelete, onRefresh }) {
+export function renderHistoryTable(
+  container,
+  records,
+  { isSignedIn, onDelete, onRefresh, statusMessage = '', statusType = 'info' }
+) {
   const hasRecords = Array.isArray(records) && records.length > 0;
 
-  container.innerHTML = `
-    <div class="history-header">
-      <h3>Your History</h3>
-      <div class="history-actions">
-        <button id="refresh-btn" type="button" class="btn btn-secondary">Refresh</button>
-        <button id="export-csv-btn" type="button" class="btn btn-secondary" ${hasRecords ? '' : 'disabled'}>
-          Export CSV
-        </button>
-      </div>
-    </div>
-    ${
-      hasRecords
-        ? `
+  let bodyHtml = '';
+  if (!isSignedIn) {
+    bodyHtml = `
+      <p class="empty-state">
+        Please <a href="./login.html" style="color: var(--primary); font-weight: 700; text-decoration: underline;">Login with Google</a>
+        to see your saved blood pressure history.
+      </p>
+    `;
+  } else if (!hasRecords) {
+    bodyHtml = `
+      <p class="empty-state">
+        No blood pressure readings saved yet. Click <strong>+ Add New Reading</strong> above to add your first one.
+      </p>
+    `;
+  } else {
+    bodyHtml = `
       <div class="table-wrapper">
         <table class="records-table">
           <thead>
@@ -70,10 +78,10 @@ export function renderHistoryTable(container, records, { onDelete, onRefresh }) 
                     <td>${escapeHtml(r.pulse)} bpm</td>
                     <td><span class="badge ${status.badgeClass}">${escapeHtml(status.label)}</span></td>
                     <td class="record-note">${escapeHtml(r.note || '—')}</td>
-                    <td>
+                    <td class="action-cell" data-index="${index}">
                       <button
                         type="button"
-                        class="btn btn-danger-ghost delete-record-btn"
+                        class="btn btn-danger-ghost start-delete-btn"
                         data-index="${index}"
                         aria-label="Delete reading from ${escapeHtml(r.date)}"
                       >
@@ -87,9 +95,27 @@ export function renderHistoryTable(container, records, { onDelete, onRefresh }) 
           </tbody>
         </table>
       </div>
-    `
-        : `<p class="empty-state">No blood pressure readings recorded yet. Add your first reading above.</p>`
-    }
+    `;
+  }
+
+  container.innerHTML = `
+    <div class="history-header">
+      <h3>Your History</h3>
+      <div class="history-actions">
+        ${
+          isSignedIn
+            ? `
+          <button id="refresh-btn" type="button" class="btn btn-secondary">Refresh</button>
+          <button id="export-csv-btn" type="button" class="btn btn-secondary" ${hasRecords ? '' : 'disabled'}>
+            Export CSV
+          </button>
+        `
+            : ''
+        }
+      </div>
+    </div>
+    ${statusMessage ? `<p class="status-message ${statusType}" role="status">${escapeHtml(statusMessage)}</p>` : ''}
+    ${bodyHtml}
   `;
 
   container.querySelector('#refresh-btn')?.addEventListener('click', () => onRefresh?.());
@@ -97,12 +123,36 @@ export function renderHistoryTable(container, records, { onDelete, onRefresh }) 
     if (hasRecords) downloadCsv(records);
   });
 
-  container.querySelectorAll('.delete-record-btn').forEach((btn) => {
+  // Inline two-step delete confirmation (never uses a browser popup)
+  container.querySelectorAll('.start-delete-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const index = Number(btn.dataset.index);
-      if (Number.isInteger(index)) {
+      const cell = btn.closest('.action-cell');
+      if (!cell || !Number.isInteger(index)) return;
+
+      cell.innerHTML = `
+        <div class="delete-confirm-group">
+          <button type="button" class="btn btn-danger confirm-delete-btn" style="min-height:40px;padding:6px 12px;font-size:0.9rem;">
+            Yes, Delete
+          </button>
+          <button type="button" class="btn btn-secondary cancel-delete-btn" style="min-height:40px;padding:6px 12px;font-size:0.9rem;">
+            Cancel
+          </button>
+        </div>
+      `;
+
+      cell.querySelector('.confirm-delete-btn')?.addEventListener('click', () => {
         onDelete?.(index);
-      }
+      });
+      cell.querySelector('.cancel-delete-btn')?.addEventListener('click', () => {
+        renderHistoryTable(container, records, {
+          isSignedIn,
+          onDelete,
+          onRefresh,
+          statusMessage,
+          statusType,
+        });
+      });
     });
   });
 }

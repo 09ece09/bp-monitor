@@ -1,0 +1,35 @@
+/* Home page primary action banner & guest notice */
+.home-action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.home-action-text h2 {
+  margin: 0 0 4px;
+  font-size: 1.35rem;
+}
+
+.home-action-text p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+.guest-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  background-color: #eff6ff;
+  border-color: #bfdbfe;
+}
+
+.guest-banner p {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 1.05rem;
+}
