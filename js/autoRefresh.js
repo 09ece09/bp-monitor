@@ -57,7 +57,9 @@ export function startAutoRefresh({
       }
 
       if (current !== initialFingerprint) {
-        window.location.reload();
+        const url = new URL(window.location.href);
+        url.searchParams.set('refresh', String(Date.now()));
+        window.location.replace(url.toString());
       }
     } finally {
       checking = false;
