@@ -8,6 +8,7 @@ import { classifyBloodPressure } from '../bpClassifier.js';
 import { parseRecordDateTime, escapeHtml } from '../recordUtils.js';
 import { renderHeader } from '../components/header.js';
 import { renderAuthView, setAuthStatus } from '../components/authView.js';
+import { startAutoRefresh } from '../autoRefresh.js';
 
 /**
  * Controller for reading-details.html (Dedicated Reading Details Page).
@@ -233,6 +234,7 @@ function renderPage() {
 }
 
 async function bootstrap() {
+  startAutoRefresh();
   await loadAndRender();
 
   await initAuth({

@@ -5,6 +5,7 @@ import {
   renderTimelineCards,
   exportRecordsToCsv,
 } from '../components/timelineCards.js';
+import { startAutoRefresh } from '../autoRefresh.js';
 
 /**
  * Controller for history.html (Dedicated History Page).
@@ -80,6 +81,7 @@ elements.exportCsvBtn?.addEventListener('click', () => {
 });
 
 async function bootstrap() {
+  startAutoRefresh();
   renderPage();
   await initAuth({});
   if (isSignedIn()) {

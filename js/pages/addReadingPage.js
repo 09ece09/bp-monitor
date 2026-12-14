@@ -8,6 +8,7 @@ import { renderHeader } from '../components/header.js';
 import { renderAuthView, setAuthStatus } from '../components/authView.js';
 import { renderReadingForm, setFormStatus } from '../components/readingForm.js';
 import { parseRecordDateTime, buildRecordTimestamp } from '../recordUtils.js';
+import { startAutoRefresh } from '../autoRefresh.js';
 
 /**
  * Controller for add-reading.html (Dedicated Add New Reading & Edit Reading page).
@@ -173,6 +174,7 @@ async function handleSaveReading({ recordedDate, recordedTime, sys, dia, pulse, 
 }
 
 async function bootstrap() {
+  startAutoRefresh({ pauseWhenFormDirty: true });
   await renderPage();
 
   await initAuth({

@@ -4,6 +4,7 @@ import { renderHeader } from '../components/header.js';
 import { renderHeroGreeting } from '../components/heroGreeting.js';
 import { renderSummaryCards } from '../components/summaryCards.js';
 import { renderTimelineCards } from '../components/timelineCards.js';
+import { startAutoRefresh } from '../autoRefresh.js';
 
 /**
  * Controller for index.html (Home Page).
@@ -76,6 +77,7 @@ function handleSignOut() {
 }
 
 async function bootstrap() {
+  startAutoRefresh();
   renderPage();
   await initAuth({});
   if (isSignedIn()) {

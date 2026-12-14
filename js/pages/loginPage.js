@@ -2,6 +2,7 @@ import { initAuth, isSignedIn, signIn, signOut } from '../auth.js';
 import { resetDriveState } from '../driveApi.js';
 import { renderHeader } from '../components/header.js';
 import { renderAuthView, setAuthStatus } from '../components/authView.js';
+import { startAutoRefresh } from '../autoRefresh.js';
 
 /**
  * Controller for login.html (Dedicated Login Page).
@@ -75,6 +76,7 @@ function renderPage() {
 }
 
 async function bootstrap() {
+  startAutoRefresh();
   renderPage();
 
   await initAuth({
